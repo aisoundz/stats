@@ -26,7 +26,7 @@
      DATE=2026-12-22 node host/slate-alarm.js
      node host/slate-alarm.js --test       send one labelled TEST message,
                                            proving the delivery path
-   Env: FIREBASE_SERVICE_ACCOUNT, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID
+   Env: FIREBASE_SERVICE_ACCOUNT, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, RESEND_API_KEY, ALERT_EMAIL
    Exit: 0 healthy or alarm delivered . 1 could not check . 3 alarm NOT delivered
 */
 'use strict';
@@ -49,6 +49,33 @@ async function telegram(text){
     console.error(`ALARM NOT DELIVERED: telegram answered HTTP ${r.status} ${j.description || ''}`);
     return false;
   }catch(e){ console.error('ALARM NOT DELIVERED: ' + (e.cause || e).toString()); return false; }
+}
+
+/* Email through Resend to ALERT_EMAIL (a secret: this repo is public, so the
+   address never appears in it). Delivered means Resend returned a message id. */
+async function email(text){
+  const key = process.env.RESEND_API_KEY, to = process.env.ALERT_EMAIL;
+  if(!key || !to){ console.error('EMAIL NOT DELIVERED: RESEND_API_KEY / ALERT_EMAIL not set'); return false; }
+  try{
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'user-agent': 'stats-slate-alarm/1' },
+      body: JSON.stringify({ from: 'Ops alarms <alerts@mail.financewisdom.io>', to: [to],
+                             subject: text.split('\n')[0].slice(0, 140), text }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if(j.id){ console.log('email: delivered'); return true; }
+    console.error(`EMAIL NOT DELIVERED: resend answered HTTP ${r.status} ${j.message || ''}`);
+    return false;
+  }catch(e){ console.error('EMAIL NOT DELIVERED: ' + (e.cause || e).toString()); return false; }
+}
+
+/* Try BOTH channels, always. Delivered only if both were, so a broken
+   channel turns the run red instead of rotting quietly. */
+async function notify(text){
+  const t = await telegram(text);
+  const m = await email(text);
+  return t && m;
 }
 
 async function espnCount(){
@@ -79,7 +106,7 @@ async function roomsOffered(){
 
 (async () => {
   if(TEST){
-    const ok = await telegram(`STATS slate alarm: TEST from ${process.env.GITHUB_ACTIONS ? 'GitHub Actions' : 'a manual run'}. If you can read this, the alarm can reach you. Nothing is wrong.`);
+    const ok = await notify(`STATS slate alarm: TEST from ${process.env.GITHUB_ACTIONS ? 'GitHub Actions' : 'a manual run'}. If you can read this, the alarm can reach you. Nothing is wrong.`);
     process.exit(ok ? 0 : 3);
   }
   const espn = await espnCount();
@@ -87,7 +114,7 @@ async function roomsOffered(){
   try{ fs = await roomsOffered(); }
   catch(e){
     console.error('could not read Firestore: ' + e.message);
-    const ok = await telegram(`STATS slate alarm: could not read slate/${DATE} from Firestore (${e.message}). The check itself is broken. Look at the slate-alarm workflow in aisoundz/stats.`);
+    const ok = await notify(`STATS slate alarm: could not read slate/${DATE} from Firestore (${e.message}). The check itself is broken. Look at the slate-alarm workflow in aisoundz/stats.`);
     process.exit(ok ? 1 : 3);
   }
   const perTxt = Object.entries(espn.per).filter(([, n]) => n).map(([k, n]) => `${k} ${n}`).join(', ') || 'none';
@@ -96,14 +123,14 @@ async function roomsOffered(){
 
   if(espn.total === 0 && espn.errors.length === Object.keys(LEAGUES).length){
     // ESPN unreachable from GitHub too, so this is ESPN's problem, not ours. Say so once.
-    const ok = await telegram(`STATS slate alarm: ESPN did not answer for any league on ${DATE}, even from GitHub. Can't tell whether tonight is built. Check by hand.`);
+    const ok = await notify(`STATS slate alarm: ESPN did not answer for any league on ${DATE}, even from GitHub. Can't tell whether tonight is built. Check by hand.`);
     process.exit(ok ? 1 : 3);
   }
   if(espn.total > 0 && fs.rooms === 0){
     const why = fs.exists ? `slate/${DATE} exists but offers 0 rooms (built: ${fs.built})` : `slate/${DATE} does not exist`;
     const msg = `STATS ALARM: ESPN lists ${espn.total} game(s) today (${perTxt}) and statsgametime.com offers NO rooms. ${why}.\n\n` +
       `The 03:00 slate build on the Jetson failed or never ran. First look: ssh higherthan7, tail ~/gamenight-logs/slate.log (look for "fetch failed" or "BUILD FAILED").`;
-    const ok = await telegram(msg);
+    const ok = await notify(msg);
     console.log('ALARM: ' + why);
     process.exit(ok ? 0 : 3);
   }
