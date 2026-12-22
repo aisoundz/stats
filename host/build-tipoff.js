@@ -159,6 +159,25 @@ const RULE = { wnba:'#ff8a3d', nba:'#ff8a3d', nfl:'#28e0d0', cfb:'#28e0d0',
       + 'or widen the template — do not ship a question missing an answer.');
     process.exit(1);
   }
+  /* THE COPY'S ROOM COUNT MUST BE THE ROWS THIS EMAIL PRINTS. 22 Dec 2026
+     shipped 17 rows under "and 3 more today" and "4 rooms today": the
+     words were counted from the pick file, the rows from the rail. The
+     composer now counts the rail and stamps roomCount; a mismatch here
+     means the rail moved after the words were written. */
+  if (copy.roomCount != null && Number(copy.roomCount) !== rs.length) {
+    console.error(`FATAL: the copy was written for ${copy.roomCount} room(s) and the rail has `
+      + `${rs.length}. Its subject and paragraphs would contradict the schedule. Compose again.`);
+    process.exit(1);
+  }
+  /* ONE FIGURE PER STATS BOX. The value prints at 34px; a full stat line
+     ("234/341, 2,795 YDS, 23 TD, 5 INT") went out under "passing yards". */
+  const compact = (v) => /^[-+]?[\d,]*\.?\d+%?$/.test(String(v == null ? '' : v).trim());
+  if (copy.stats && !(compact(copy.stats.a && copy.stats.a.value) && compact(copy.stats.b && copy.stats.b.value))) {
+    console.error('FATAL: a STATS value is not a single figure: '
+      + JSON.stringify([copy.stats.a && copy.stats.a.value, copy.stats.b && copy.stats.b.value])
+      + '. The box prints one number at 34px.');
+    process.exit(1);
+  }
   /* settled and stats are OPTIONAL. Some game nights have nothing settled
      yet — a first night, or a night after a card that has not resolved.
      Printing an empty box, or refusing to build at all, both cost the

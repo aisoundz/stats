@@ -188,6 +188,18 @@ async function slate() {
   if (approved) {
     try { isAuto = !!JSON.parse(fs.readFileSync(copyPath, 'utf8')).autofallback; } catch (_) {}
     if (isAuto) approved = false;   // ours, not a person's
+    /* A COMPOSED COPY CARRIES THE ROOM COUNT IT WAS WRITTEN FOR. If the
+       rail has changed since, its "N rooms today" is now false, and
+       build-tipoff.js refuses it. Compose it again from the current rail
+       instead of letting the day's email die on a stale number. */
+    try {
+      const c = JSON.parse(fs.readFileSync(copyPath, 'utf8'));
+      if (approved && c.composed && c.roomCount != null && c.roomCount !== games.length) {
+        log('copy: the composed edition was written for ' + c.roomCount + ' room(s) and the'
+          + ' rail now has ' + games.length + '. Composing it again.');
+        approved = false;
+      }
+    } catch (_) {}
   }
 
   if (approved) {
@@ -239,7 +251,8 @@ async function slate() {
     const fallback = {
       date: DATE,
       when: 'Today',
-      signoff: 'kick-off',
+      /* no signoff: build-tipoff.js then names the first start time in PT.
+         This used to be the literal 'kick-off' on every sport's day. */
       subject: n === 1 ? 'One room today on Stats Gametime'
                        : n + ' rooms today on Stats Gametime',
       headline: n === 1 ? 'One room today.' : n + ' rooms today.',

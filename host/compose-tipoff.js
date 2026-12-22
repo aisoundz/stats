@@ -63,6 +63,52 @@ function rooms(date){
   }catch(_){ return []; }
 }
 
+/* THE COUNT COMES FROM THE LIST THE READER SEES. build-tipoff.js prints
+   one row per game in slate/{date}.games (the rail). This file used to
+   count the pick file instead, and on 22 Dec 2026, the first day back
+   after a month offline, those were different lists: the rail had 17
+   games, the pick had 4, and one email showed 17 rows under a subject
+   saying "and 3 more today" and a paragraph saying "4 rooms today".
+   Read the rail, join each game to the manifest for its ESPN ids, and only
+   fall back to the pick file when the rail cannot be read. */
+async function railRooms(db, date){
+  const picked = rooms(date);
+  let games = null;
+  try{ const d = (await db.doc(`slate/${date}`).get()).data(); games = d && d.games; }catch(_){}
+  if(!Array.isArray(games) || !games.length) return { gs: picked, source: 'pick file' };
+  let all = [];
+  try{ all = fs.readFileSync(path.join(LOGS, `slate-all-${date}.tsv`), 'utf8')
+    .trim().split('\n').map(l => l.split('\t')); }catch(_){}
+  const gs = games.filter(g => g && g.nightId).map(g => {
+    const r = all.find(c => c[1] === g.nightId) || [];
+    return { league: g.league || r[0], nightId: g.nightId, event: r[2], home: g.home || r[3],
+             away: g.away || r[4], tip: g.tipISO || r[5], sport: r[6], spath: r[7] };
+  }).sort((a, b) => new Date(a.tip) - new Date(b.tip));
+  return { gs, source: 'rail' };
+}
+
+/* "See you at ..." names the first game's own start, in its own sport's
+   word. It was the literal 'first pitch' every day, including days with
+   no baseball at all. */
+const START_WORD = { wnba:'tip-off', nba:'tip-off', nfl:'kickoff', cfb:'kickoff',
+                     mlb:'first pitch', nhl:'puck drop', mls:'kick-off', epl:'kick-off' };
+const signoffFor = (g) => START_WORD[String((g && g.league) || '').toLowerCase()] || null;
+
+/* ONE NUMBER PER BOX. The STATS card prints its value at 34px. ESPN's
+   displayValue for a college passing leader is the whole line,
+   "234/341, 2,795 YDS, 23 TD, 5 INT", which went out on 22 Dec under a
+   caption saying "passing yards". When displayValue is not a single
+   figure, use the numeric `value` (2795 -> "2,795"); if neither is
+   usable, the candidate is dropped, never squeezed in. */
+function compactValue(a){
+  const dv = String(a.displayValue == null ? '' : a.displayValue).trim();
+  if(/^[-+]?[\d,]*\.?\d+%?$/.test(dv)) return dv;
+  const v = Number(a.value);
+  if(!Number.isFinite(v)) return null;
+  return Number.isInteger(v) ? v.toLocaleString('en-US')
+                             : v.toLocaleString('en-US', { maximumFractionDigits: 3 });
+}
+
 async function espn(spath, event){
   try{
     const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${spath}/summary?event=${event}`);
@@ -108,8 +154,10 @@ async function statsCard(gs){
     (j.leaders || []).forEach(t => (t.leaders || []).forEach(cat => {
       const a = (cat.leaders || [])[0];
       if(!a || !a.athlete) return;
+      const value = compactValue(a);
+      if(value == null) return;
       all.push({
-        value: String(a.displayValue),
+        value,
         who:   `${a.athlete.displayName}'s ${String(cat.displayName).toLowerCase()}`,
         team:  (t.team && t.team.abbreviation) || '',
         rank:  rankOf(cat.displayName)
@@ -190,9 +238,7 @@ async function settledCard(db, date){
 
 (async () => {
   console.log(`\n  COMPOSE TIP-OFF  ·  ${DATE}\n`);
-  const gs = rooms(DATE);
-  if(!gs.length){ log('none', `no rooms picked for ${DATE} — nothing to compose`); process.exit(0); }
-  log('slate', `${gs.length} room(s): ` + gs.map(g => `${g.away} at ${g.home}`).join(' · '));
+  if(!rooms(DATE).length){ log('none', `no rooms picked for ${DATE} — nothing to compose`); process.exit(0); }
 
   /* THE CRON HAS NO ENVIRONMENT. tipoff-daily.js runs from crontab with
      no env setup and does not need a service account itself, so the child
@@ -213,6 +259,10 @@ async function settledCard(db, date){
   if(!admin.apps.length) admin.initializeApp({ credential: admin.credential.cert(JSON.parse(raw)) });
   const db = admin.firestore();
 
+  const { gs, source } = await railRooms(db, DATE);
+  if(!gs.length){ log('none', `no rooms on the rail for ${DATE} — nothing to compose`); process.exit(0); }
+  log('slate', `${gs.length} room(s) from the ${source}: ` + gs.map(g => `${g.away} at ${g.home}`).join(' · '));
+
   const stats   = await statsCard(gs);
   const question= await questionCard(db, gs);
   const settled = await settledCard(db, YEST);
@@ -226,7 +276,8 @@ async function settledCard(db, date){
   const when = new Date(marquee.tip).toLocaleTimeString('en-US',
     { hour:'numeric', minute:'2-digit', timeZone:'America/Los_Angeles' });
   const copy = {
-    date: DATE, when: 'Today', signoff: 'first pitch',
+    date: DATE, when: 'Today', roomCount: gs.length,
+    ...(signoffFor(gs[0]) ? { signoff: signoffFor(gs[0]) } : {}),
     headline: clean(`${marquee.away} at ${marquee.home} closes it out, ${when} PT.`),
     /* THE SUBJECT LEADS WITH A RESULT, NOT A NUMBER. The first version of
        this put the two STATS figures in it and produced "4 and 2 walk into
