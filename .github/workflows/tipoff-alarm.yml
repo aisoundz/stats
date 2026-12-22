@@ -1,0 +1,50 @@
+name: Tip-off alarm
+# "Did today's tip-off email go out, on time, and say true things?"
+# The full reasoning is in host/tipoff-alarm.js.
+#
+# Runs on GitHub, not the Jetson, and reads what MailerLite actually SENT.
+# A red run means the alarm could NOT reach you (Telegram AND email are both
+# required), and GitHub emails the repo owner about it.
+
+on:
+  schedule:
+    # 19:05 UTC = 11:05 PST / 12:05 PDT: after the latest possible send
+    # (10:45 PT, host/tipoff-when.js). GitHub cron can run late; a late
+    # alarm is still an alarm.
+    - cron: "5 19 * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send one labelled TEST message to prove delivery (checks nothing)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: stats-tipoff-alarm
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Prove the checks still catch the 22 Dec email
+        run: node qa/tipoff-alarm.js
+      - name: Install
+        run: npm install firebase-admin@12 --no-save --no-audit --no-fund
+      - name: Check today's tip-off
+        env:
+          MAILERLITE_API_KEY: ${{ secrets.MAILERLITE_API_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+        run: node host/tipoff-alarm.js ${{ inputs.test && '--test' || '' }}

@@ -184,6 +184,7 @@ const TIER={
   'acceptance.js':    {tier:'static'},
   'settle-preds.js': {tier:'static'},
   'tipoff-when.js':   {tier:'static'},
+  'tipoff-alarm.js':  {tier:'static'},
   'landing-wired.js': {tier:'static'},
   'deep-cuts.js':     {tier:'browser'},
   'first-tap.js':     {tier:'browser'},

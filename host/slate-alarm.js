@@ -36,47 +36,9 @@ const DATE = process.env.DATE ||
   new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
 const TEST = process.argv.includes('--test');
 
-async function telegram(text){
-  const tok = process.env.TELEGRAM_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
-  if(!tok || !chat){ console.error('ALARM NOT DELIVERED: TELEGRAM_TOKEN / TELEGRAM_CHAT_ID not set'); return false; }
-  try{
-    const r = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: true }),
-    });
-    const j = await r.json().catch(() => ({}));
-    if(j.ok === true){ console.log('telegram: delivered'); return true; }
-    console.error(`ALARM NOT DELIVERED: telegram answered HTTP ${r.status} ${j.description || ''}`);
-    return false;
-  }catch(e){ console.error('ALARM NOT DELIVERED: ' + (e.cause || e).toString()); return false; }
-}
-
-/* Email through Resend to ALERT_EMAIL (a secret: this repo is public, so the
-   address never appears in it). Delivered means Resend returned a message id. */
-async function email(text){
-  const key = process.env.RESEND_API_KEY, to = process.env.ALERT_EMAIL;
-  if(!key || !to){ console.error('EMAIL NOT DELIVERED: RESEND_API_KEY / ALERT_EMAIL not set'); return false; }
-  try{
-    const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'user-agent': 'stats-slate-alarm/1' },
-      body: JSON.stringify({ from: 'Ops alarms <alerts@mail.financewisdom.io>', to: [to],
-                             subject: text.split('\n')[0].slice(0, 140), text }),
-    });
-    const j = await r.json().catch(() => ({}));
-    if(j.id){ console.log('email: delivered'); return true; }
-    console.error(`EMAIL NOT DELIVERED: resend answered HTTP ${r.status} ${j.message || ''}`);
-    return false;
-  }catch(e){ console.error('EMAIL NOT DELIVERED: ' + (e.cause || e).toString()); return false; }
-}
-
-/* Try BOTH channels, always. Delivered only if both were, so a broken
-   channel turns the run red instead of rotting quietly. */
-async function notify(text){
-  const t = await telegram(text);
-  const m = await email(text);
-  return t && m;
-}
+/* Telegram + email, both required: host/alarm-notify.js */
+const { notify: _notify } = require('./alarm-notify.js');
+const notify = (text) => _notify(text, 'stats-slate-alarm/1');
 
 async function espnCount(){
   const ymd = DATE.replace(/-/g, '');
