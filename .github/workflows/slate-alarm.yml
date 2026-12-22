@@ -1,0 +1,50 @@
+name: Slate alarm
+# "ESPN has games today and statsgametime.com offers no rooms." The full
+# reasoning is in host/slate-alarm.js.
+#
+# This runs on GitHub, not on the Jetson. That is the whole point: from
+# 20 Nov to 22 Dec 2026 the Jetson lost its network, every slate built empty,
+# and any alarm running ON the Jetson would have been just as cut off.
+#
+# A red run here means the alarm could NOT reach Telegram. GitHub emails the
+# repo owner about failed scheduled runs, so that email is the second channel.
+
+on:
+  schedule:
+    # 12:15 UTC = 04:15 PST / 05:15 PDT: after the Jetson's 03:00 build and
+    # 03:20 schedule push. 19:15 UTC re-checks before tip-off, and also
+    # catches a fix made by hand. GitHub cron runs late sometimes. A late
+    # alarm is still an alarm.
+    - cron: "15 12 * * *"
+    - cron: "15 19 * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send one labelled TEST message to prove delivery (checks nothing)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: stats-slate-alarm
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install
+        run: npm install firebase-admin@12 --no-save --no-audit --no-fund
+      - name: Check tonight's slate
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node host/slate-alarm.js ${{ inputs.test && '--test' || '' }}
