@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T11:20:01.710Z",
-  "generatedPT": "Wed, Dec 23, 3:20 AM PT",
+  "generated": "2026-12-23T11:41:19.670Z",
+  "generatedPT": "Wed, Dec 23, 3:41 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
@@ -10,11 +10,11 @@
   },
   "counts": {
     "days": 14,
-    "built": 13,
+    "built": 14,
     "off": 0,
-    "unbuilt": 1,
-    "games": 48,
-    "featured": 48,
+    "unbuilt": 0,
+    "games": 51,
+    "featured": 51,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
@@ -1052,10 +1052,67 @@
       "date": "2027-01-05",
       "weekday": "Tue",
       "label": "Tue, Jan 5",
-      "status": "unbuilt",
-      "gameCount": null,
-      "games": [],
-      "note": "Rooms for this night have not been chosen yet."
+      "status": "built",
+      "gameCount": 3,
+      "games": [
+        {
+          "nightId": "slate-2027-01-05-buf-bos",
+          "date": "2027-01-05",
+          "league": "nhl",
+          "leagueLabel": "NHL",
+          "leagueProse": "the NHL",
+          "sport": "hockey",
+          "path": "hockey/nhl",
+          "espnEvent": "401893075",
+          "home": "Bruins",
+          "away": "Sabres",
+          "matchup": "Sabres at Bruins",
+          "tipISO": "2027-01-06T00:30:00.000Z",
+          "tipPT": "4:30 PM PT",
+          "tipPTLong": "Tue, Jan 5, 4:30 PM PT",
+          "featured": true,
+          "mainEvent": false,
+          "gameNight": null
+        },
+        {
+          "nightId": "slate-2027-01-05-min-hou",
+          "date": "2027-01-05",
+          "league": "nba",
+          "leagueLabel": "NBA",
+          "leagueProse": "the NBA",
+          "sport": "basketball",
+          "path": "basketball/nba",
+          "espnEvent": "401910271",
+          "home": "Rockets",
+          "away": "Timberwolves",
+          "matchup": "Timberwolves at Rockets",
+          "tipISO": "2027-01-06T01:00:00.000Z",
+          "tipPT": "5:00 PM PT",
+          "tipPTLong": "Tue, Jan 5, 5:00 PM PT",
+          "featured": true,
+          "mainEvent": false,
+          "gameNight": null
+        },
+        {
+          "nightId": "slate-2027-01-05-phx-den",
+          "date": "2027-01-05",
+          "league": "nba",
+          "leagueLabel": "NBA",
+          "leagueProse": "the NBA",
+          "sport": "basketball",
+          "path": "basketball/nba",
+          "espnEvent": "401910272",
+          "home": "Nuggets",
+          "away": "Suns",
+          "matchup": "Suns at Nuggets",
+          "tipISO": "2027-01-06T03:00:00.000Z",
+          "tipPT": "7:00 PM PT",
+          "tipPTLong": "Tue, Jan 5, 7:00 PM PT",
+          "featured": true,
+          "mainEvent": true,
+          "gameNight": null
+        }
+      ]
     }
   ]
 }
