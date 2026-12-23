@@ -1,109 +1,24 @@
 {
-  "generated": "2026-12-22T11:52:26.624Z",
-  "generatedPT": "Tue, Dec 22, 3:52 AM PT",
+  "generated": "2026-12-23T11:20:01.710Z",
+  "generatedPT": "Wed, Dec 23, 3:20 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
-    "from": "2026-12-22",
-    "to": "2027-01-04",
+    "from": "2026-12-23",
+    "to": "2027-01-05",
     "days": 14
   },
   "counts": {
     "days": 14,
-    "built": 14,
+    "built": 13,
     "off": 0,
-    "unbuilt": 0,
-    "games": 52,
-    "featured": 52,
+    "unbuilt": 1,
+    "games": 48,
+    "featured": 48,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
   "days": [
-    {
-      "date": "2026-12-22",
-      "weekday": "Tue",
-      "label": "Tue, Dec 22",
-      "status": "built",
-      "gameCount": 4,
-      "games": [
-        {
-          "nightId": "slate-2026-12-22-del-moh",
-          "date": "2026-12-22",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874409",
-          "home": "Miami (OH)",
-          "away": "Delaware",
-          "matchup": "Delaware at Miami (OH)",
-          "tipISO": "2026-12-22T18:30:00.000Z",
-          "tipPT": "10:30 AM PT",
-          "tipPTLong": "Tue, Dec 22, 10:30 AM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": null
-        },
-        {
-          "nightId": "slate-2026-12-22-tol-gaso",
-          "date": "2026-12-22",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874410",
-          "home": "Georgia Southern",
-          "away": "Toledo",
-          "matchup": "Toledo at Georgia Southern",
-          "tipISO": "2026-12-22T22:00:00.000Z",
-          "tipPT": "2:00 PM PT",
-          "tipPTLong": "Tue, Dec 22, 2:00 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": null
-        },
-        {
-          "nightId": "slate-2026-12-22-stl-tb",
-          "date": "2026-12-22",
-          "league": "nhl",
-          "leagueLabel": "NHL",
-          "leagueProse": "the NHL",
-          "sport": "hockey",
-          "path": "hockey/nhl",
-          "espnEvent": "401892983",
-          "home": "Lightning",
-          "away": "Blues",
-          "matchup": "Blues at Lightning",
-          "tipISO": "2026-12-23T00:00:00.000Z",
-          "tipPT": "4:00 PM PT",
-          "tipPTLong": "Tue, Dec 22, 4:00 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": null
-        },
-        {
-          "nightId": "slate-2026-12-22-det-okc",
-          "date": "2026-12-22",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401910170",
-          "home": "Thunder",
-          "away": "Pistons",
-          "matchup": "Pistons at Thunder",
-          "tipISO": "2026-12-23T01:00:00.000Z",
-          "tipPT": "5:00 PM PT",
-          "tipPTLong": "Tue, Dec 22, 5:00 PM PT",
-          "featured": true,
-          "mainEvent": true,
-          "gameNight": null
-        }
-      ]
-    },
     {
       "date": "2026-12-23",
       "weekday": "Wed",
@@ -128,7 +43,7 @@
           "tipPTLong": "Wed, Dec 23, 11:00 AM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "767"
         },
         {
           "nightId": "slate-2026-12-23-utsa-afa",
@@ -147,7 +62,7 @@
           "tipPTLong": "Wed, Dec 23, 2:30 PM PT",
           "featured": true,
           "mainEvent": true,
-          "gameNight": null
+          "gameNight": "768"
         },
         {
           "nightId": "slate-2026-12-23-hou-phi",
@@ -166,7 +81,7 @@
           "tipPTLong": "Wed, Dec 23, 4:30 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "770"
         },
         {
           "nightId": "slate-2026-12-23-den-lal",
@@ -185,7 +100,7 @@
           "tipPTLong": "Wed, Dec 23, 7:00 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "772"
         }
       ]
     },
@@ -1132,6 +1047,15 @@
           "gameNight": null
         }
       ]
+    },
+    {
+      "date": "2027-01-05",
+      "weekday": "Tue",
+      "label": "Tue, Jan 5",
+      "status": "unbuilt",
+      "gameCount": null,
+      "games": [],
+      "note": "Rooms for this night have not been chosen yet."
     }
   ]
 }
