@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T11:20:01.884Z",
-  "generatedPT": "Thu, Dec 24, 3:20 AM PT",
+  "generated": "2026-12-24T11:40:55.979Z",
+  "generatedPT": "Thu, Dec 24, 3:40 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
@@ -10,11 +10,11 @@
   },
   "counts": {
     "days": 14,
-    "built": 13,
+    "built": 14,
     "off": 0,
-    "unbuilt": 1,
-    "games": 47,
-    "featured": 47,
+    "unbuilt": 0,
+    "games": 49,
+    "featured": 49,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
@@ -1033,10 +1033,48 @@
       "date": "2027-01-06",
       "weekday": "Wed",
       "label": "Wed, Jan 6",
-      "status": "unbuilt",
-      "gameCount": null,
-      "games": [],
-      "note": "Rooms for this night have not been chosen yet."
+      "status": "built",
+      "gameCount": 2,
+      "games": [
+        {
+          "nightId": "slate-2027-01-06-okc-phi",
+          "date": "2027-01-06",
+          "league": "nba",
+          "leagueLabel": "NBA",
+          "leagueProse": "the NBA",
+          "sport": "basketball",
+          "path": "basketball/nba",
+          "espnEvent": "401910275",
+          "home": "76ers",
+          "away": "Thunder",
+          "matchup": "Thunder at 76ers",
+          "tipISO": "2027-01-07T00:30:00.000Z",
+          "tipPT": "4:30 PM PT",
+          "tipPTLong": "Wed, Jan 6, 4:30 PM PT",
+          "featured": true,
+          "mainEvent": false,
+          "gameNight": null
+        },
+        {
+          "nightId": "slate-2027-01-06-ny-gs",
+          "date": "2027-01-06",
+          "league": "nba",
+          "leagueLabel": "NBA",
+          "leagueProse": "the NBA",
+          "sport": "basketball",
+          "path": "basketball/nba",
+          "espnEvent": "401910278",
+          "home": "Warriors",
+          "away": "Knicks",
+          "matchup": "Knicks at Warriors",
+          "tipISO": "2027-01-07T03:00:00.000Z",
+          "tipPT": "7:00 PM PT",
+          "tipPTLong": "Wed, Jan 6, 7:00 PM PT",
+          "featured": true,
+          "mainEvent": true,
+          "gameNight": null
+        }
+      ]
     }
   ]
 }
