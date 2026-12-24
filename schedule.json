@@ -1,109 +1,24 @@
 {
-  "generated": "2026-12-23T11:41:19.670Z",
-  "generatedPT": "Wed, Dec 23, 3:41 AM PT",
+  "generated": "2026-12-24T11:20:01.884Z",
+  "generatedPT": "Thu, Dec 24, 3:20 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
-    "from": "2026-12-23",
-    "to": "2027-01-05",
+    "from": "2026-12-24",
+    "to": "2027-01-06",
     "days": 14
   },
   "counts": {
     "days": 14,
-    "built": 14,
+    "built": 13,
     "off": 0,
-    "unbuilt": 0,
-    "games": 51,
-    "featured": 51,
+    "unbuilt": 1,
+    "games": 47,
+    "featured": 47,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
   "days": [
-    {
-      "date": "2026-12-23",
-      "weekday": "Wed",
-      "label": "Wed, Dec 23",
-      "status": "built",
-      "gameCount": 4,
-      "games": [
-        {
-          "nightId": "slate-2026-12-23-ul-jxst",
-          "date": "2026-12-23",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874412",
-          "home": "Jacksonville State",
-          "away": "Louisiana",
-          "matchup": "Louisiana at Jacksonville State",
-          "tipISO": "2026-12-23T19:00:00.000Z",
-          "tipPT": "11:00 AM PT",
-          "tipPTLong": "Wed, Dec 23, 11:00 AM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "767"
-        },
-        {
-          "nightId": "slate-2026-12-23-utsa-afa",
-          "date": "2026-12-23",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874413",
-          "home": "Air Force",
-          "away": "UTSA",
-          "matchup": "UTSA at Air Force",
-          "tipISO": "2026-12-23T22:30:00.000Z",
-          "tipPT": "2:30 PM PT",
-          "tipPTLong": "Wed, Dec 23, 2:30 PM PT",
-          "featured": true,
-          "mainEvent": true,
-          "gameNight": "768"
-        },
-        {
-          "nightId": "slate-2026-12-23-hou-phi",
-          "date": "2026-12-23",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401910179",
-          "home": "76ers",
-          "away": "Rockets",
-          "matchup": "Rockets at 76ers",
-          "tipISO": "2026-12-24T00:30:00.000Z",
-          "tipPT": "4:30 PM PT",
-          "tipPTLong": "Wed, Dec 23, 4:30 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "770"
-        },
-        {
-          "nightId": "slate-2026-12-23-den-lal",
-          "date": "2026-12-23",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401910184",
-          "home": "Lakers",
-          "away": "Nuggets",
-          "matchup": "Nuggets at Lakers",
-          "tipISO": "2026-12-24T03:00:00.000Z",
-          "tipPT": "7:00 PM PT",
-          "tipPTLong": "Wed, Dec 23, 7:00 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "772"
-        }
-      ]
-    },
     {
       "date": "2026-12-24",
       "weekday": "Thu",
@@ -128,7 +43,7 @@
           "tipPTLong": "Thu, Dec 24, 11:30 AM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "771"
         },
         {
           "nightId": "slate-2026-12-24-sdsu-unlv",
@@ -147,7 +62,7 @@
           "tipPTLong": "Thu, Dec 24, 4:00 PM PT",
           "featured": true,
           "mainEvent": true,
-          "gameNight": null
+          "gameNight": "772"
         },
         {
           "nightId": "slate-2026-12-24-hou-phi",
@@ -166,7 +81,7 @@
           "tipPTLong": "Thu, Dec 24, 5:15 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "773"
         }
       ]
     },
@@ -1113,6 +1028,15 @@
           "gameNight": null
         }
       ]
+    },
+    {
+      "date": "2027-01-06",
+      "weekday": "Wed",
+      "label": "Wed, Jan 6",
+      "status": "unbuilt",
+      "gameCount": null,
+      "games": [],
+      "note": "Rooms for this night have not been chosen yet."
     }
   ]
 }
