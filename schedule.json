@@ -1,90 +1,24 @@
 {
-  "generated": "2026-12-24T11:40:55.979Z",
-  "generatedPT": "Thu, Dec 24, 3:40 AM PT",
+  "generated": "2026-12-25T11:20:01.594Z",
+  "generatedPT": "Fri, Dec 25, 3:20 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
-    "from": "2026-12-24",
-    "to": "2027-01-06",
+    "from": "2026-12-25",
+    "to": "2027-01-07",
     "days": 14
   },
   "counts": {
     "days": 14,
-    "built": 14,
+    "built": 13,
     "off": 0,
-    "unbuilt": 0,
-    "games": 49,
-    "featured": 49,
+    "unbuilt": 1,
+    "games": 46,
+    "featured": 46,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
   "days": [
-    {
-      "date": "2026-12-24",
-      "weekday": "Thu",
-      "label": "Thu, Dec 24",
-      "status": "built",
-      "gameCount": 3,
-      "games": [
-        {
-          "nightId": "slate-2026-12-24-wyo-tuln",
-          "date": "2026-12-24",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874415",
-          "home": "Tulane",
-          "away": "Wyoming",
-          "matchup": "Wyoming at Tulane",
-          "tipISO": "2026-12-24T19:30:00.000Z",
-          "tipPT": "11:30 AM PT",
-          "tipPTLong": "Thu, Dec 24, 11:30 AM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "771"
-        },
-        {
-          "nightId": "slate-2026-12-24-sdsu-unlv",
-          "date": "2026-12-24",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874416",
-          "home": "UNLV",
-          "away": "San Diego State",
-          "matchup": "San Diego State at UNLV",
-          "tipISO": "2026-12-25T00:00:00.000Z",
-          "tipPT": "4:00 PM PT",
-          "tipPTLong": "Thu, Dec 24, 4:00 PM PT",
-          "featured": true,
-          "mainEvent": true,
-          "gameNight": "772"
-        },
-        {
-          "nightId": "slate-2026-12-24-hou-phi",
-          "date": "2026-12-24",
-          "league": "nfl",
-          "leagueLabel": "NFL",
-          "leagueProse": "the NFL",
-          "sport": "football",
-          "path": "football/nfl",
-          "espnEvent": "401873140",
-          "home": "Eagles",
-          "away": "Texans",
-          "matchup": "Texans at Eagles",
-          "tipISO": "2026-12-25T01:15:00.000Z",
-          "tipPT": "5:15 PM PT",
-          "tipPTLong": "Thu, Dec 24, 5:15 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "773"
-        }
-      ]
-    },
     {
       "date": "2026-12-25",
       "weekday": "Fri",
@@ -109,7 +43,7 @@
           "tipPTLong": "Fri, Dec 25, 9:00 AM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "774"
         },
         {
           "nightId": "slate-2026-12-25-gb-chi",
@@ -128,7 +62,7 @@
           "tipPTLong": "Fri, Dec 25, 10:00 AM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "775"
         },
         {
           "nightId": "slate-2026-12-25-mia-bos",
@@ -147,7 +81,7 @@
           "tipPTLong": "Fri, Dec 25, 11:30 AM PT",
           "featured": true,
           "mainEvent": true,
-          "gameNight": null
+          "gameNight": "776"
         },
         {
           "nightId": "slate-2026-12-25-buf-den",
@@ -166,7 +100,7 @@
           "tipPTLong": "Fri, Dec 25, 1:30 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "777"
         }
       ]
     },
@@ -1075,6 +1009,15 @@
           "gameNight": null
         }
       ]
+    },
+    {
+      "date": "2027-01-07",
+      "weekday": "Thu",
+      "label": "Thu, Jan 7",
+      "status": "unbuilt",
+      "gameCount": null,
+      "games": [],
+      "note": "Rooms for this night have not been chosen yet."
     }
   ]
 }
