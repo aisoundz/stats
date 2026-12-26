@@ -1,128 +1,24 @@
 {
-  "generated": "2026-12-26T03:11:54.652Z",
-  "generatedPT": "Fri, Dec 25, 7:11 PM PT",
+  "generated": "2026-12-26T11:20:01.995Z",
+  "generatedPT": "Sat, Dec 26, 3:20 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
-    "from": "2026-12-25",
-    "to": "2027-01-07",
+    "from": "2026-12-26",
+    "to": "2027-01-08",
     "days": 14
   },
   "counts": {
     "days": 14,
-    "built": 14,
+    "built": 13,
     "off": 0,
-    "unbuilt": 0,
-    "games": 51,
-    "featured": 51,
+    "unbuilt": 1,
+    "games": 46,
+    "featured": 46,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
   "days": [
-    {
-      "date": "2026-12-25",
-      "weekday": "Fri",
-      "label": "Fri, Dec 25",
-      "status": "built",
-      "gameCount": 5,
-      "games": [
-        {
-          "nightId": "slate-2026-12-25-sa-ny",
-          "date": "2026-12-25",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401909097",
-          "home": "Knicks",
-          "away": "Spurs",
-          "matchup": "Spurs at Knicks",
-          "tipISO": "2026-12-25T17:00:00.000Z",
-          "tipPT": "9:00 AM PT",
-          "tipPTLong": "Fri, Dec 25, 9:00 AM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "774"
-        },
-        {
-          "nightId": "slate-2026-12-25-gb-chi",
-          "date": "2026-12-25",
-          "league": "nfl",
-          "leagueLabel": "NFL",
-          "leagueProse": "the NFL",
-          "sport": "football",
-          "path": "football/nfl",
-          "espnEvent": "401873141",
-          "home": "Bears",
-          "away": "Packers",
-          "matchup": "Packers at Bears",
-          "tipISO": "2026-12-25T18:00:00.000Z",
-          "tipPT": "10:00 AM PT",
-          "tipPTLong": "Fri, Dec 25, 10:00 AM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "775"
-        },
-        {
-          "nightId": "slate-2026-12-25-mia-bos",
-          "date": "2026-12-25",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401909098",
-          "home": "Celtics",
-          "away": "Heat",
-          "matchup": "Heat at Celtics",
-          "tipISO": "2026-12-25T19:30:00.000Z",
-          "tipPT": "11:30 AM PT",
-          "tipPTLong": "Fri, Dec 25, 11:30 AM PT",
-          "featured": true,
-          "mainEvent": true,
-          "gameNight": "776"
-        },
-        {
-          "nightId": "slate-2026-12-25-buf-den",
-          "date": "2026-12-25",
-          "league": "nfl",
-          "leagueLabel": "NFL",
-          "leagueProse": "the NFL",
-          "sport": "football",
-          "path": "football/nfl",
-          "espnEvent": "401873142",
-          "home": "Broncos",
-          "away": "Bills",
-          "matchup": "Bills at Broncos",
-          "tipISO": "2026-12-25T21:30:00.000Z",
-          "tipPT": "1:30 PM PT",
-          "tipPTLong": "Fri, Dec 25, 1:30 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "777"
-        },
-        {
-          "nightId": "slate-2026-12-25-den-gs",
-          "date": "2026-12-25",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401909101",
-          "home": "Warriors",
-          "away": "Nuggets",
-          "matchup": "Nuggets at Warriors",
-          "tipISO": "2026-12-26T03:30:00.000Z",
-          "tipPT": "7:30 PM PT",
-          "tipPTLong": "Fri, Dec 25, 7:30 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "778"
-        }
-      ]
-    },
     {
       "date": "2026-12-26",
       "weekday": "Sat",
@@ -147,7 +43,7 @@
           "tipPTLong": "Sat, Dec 26, 9:00 AM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "779"
         },
         {
           "nightId": "slate-2026-12-26-jmu-pitt",
@@ -166,7 +62,7 @@
           "tipPTLong": "Sat, Dec 26, 11:00 AM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "780"
         },
         {
           "nightId": "slate-2026-12-26-ill-unc",
@@ -185,7 +81,7 @@
           "tipPTLong": "Sat, Dec 26, 12:30 PM PT",
           "featured": true,
           "mainEvent": true,
-          "gameNight": null
+          "gameNight": "781"
         },
         {
           "nightId": "slate-2026-12-26-phx-dal",
@@ -204,7 +100,7 @@
           "tipPTLong": "Sat, Dec 26, 5:00 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "801"
         }
       ]
     },
@@ -1113,6 +1009,15 @@
           "gameNight": null
         }
       ]
+    },
+    {
+      "date": "2027-01-08",
+      "weekday": "Fri",
+      "label": "Fri, Jan 8",
+      "status": "unbuilt",
+      "gameCount": null,
+      "games": [],
+      "note": "Rooms for this night have not been chosen yet."
     }
   ]
 }
