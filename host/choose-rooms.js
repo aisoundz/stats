@@ -31,17 +31,30 @@ function minutePT(d) {
 const EVENING_FROM = 17 * 60, EVENING_TO = 20 * 60 + 30, EVENING_BEST = 18 * 60;
 const isEvening = (g) => { const m = minutePT(g.tip); return m >= EVENING_FROM && m <= EVENING_TO; };
 
+/* The evening seat must not cost another sport its only room. 26 Dec 2026:
+   Commanders at Vikings and Suns at Mavericks both tip at 5:00pm, and Suns at
+   Mavericks was the day's only NBA game. So each evening game is tried in
+   order of preference and the first one that keeps the most sports wins. */
 function chooseRooms(all, opt) {
+  const eves = all.filter(isEvening).sort((a, b) =>
+    (Number(isBroadcast(b)) - Number(isBroadcast(a)))
+    || (Math.abs(minutePT(a.tip) - EVENING_BEST) - Math.abs(minutePT(b.tip) - EVENING_BEST))
+    || (a.tip - b.tip));
+  let best = null, most = -1;
+  for (const eve of (eves.length ? eves : [null])) {
+    const day = fillDay(all, opt, eve), n = new Set(day.map(g => g.sport)).size;
+    if (n > most) { most = n; best = day; }
+  }
+  return best;
+}
+
+function fillDay(all, opt, eve) {
   const want = opt.want, gapMs = opt.minGapMin * 60000;
   const picked = [], taken = new Set(), count = {};
   const near = (g) => picked.reduce((m, p) => Math.min(m, Math.abs(g.tip - p.tip)), Infinity);
   const seat = (g) => { picked.push(g); taken.add(g.nightId); count[g.sport] = (count[g.sport] || 0) + 1; };
   if (want < 1) return picked;
 
-  const eve = all.filter(isEvening).sort((a, b) =>
-    (Number(isBroadcast(b)) - Number(isBroadcast(a)))
-    || (Math.abs(minutePT(a.tip) - EVENING_BEST) - Math.abs(minutePT(b.tip) - EVENING_BEST))
-    || (a.tip - b.tip))[0];
   if (eve) seat(eve);
 
   const bySport = {};

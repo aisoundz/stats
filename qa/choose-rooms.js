@@ -18,6 +18,9 @@ ok('a day with no evening game still fills', chooseRooms(day, O).length === 4, i
 const mlb = Array.from({ length: 12 }, (_, i) => g('m'+i, 'baseball', new Date(Date.UTC(2026,8,17,16+i)).toISOString(), ['MLB.TV']));
 const tnf = chooseRooms(mlb.concat(g('tnf','football','2026-09-18T00:15Z',['Prime Video'])), O);
 ok('Thursday football is never crowded out by baseball', tnf.some(r => r.nightId === 'tnf'), ids(tnf));
+const sat = chooseRooms([ g('uva','football','2026-12-26T17:00Z',['ABC']), g('ill','football','2026-12-26T20:30Z',['ABC']),
+  g('wsh','football','2026-12-27T01:00Z',['NFL Net']), g('phx','basketball','2026-12-27T01:00Z',['NBA TV']) ], O);
+ok('the evening room never costs a sport its only game', sat.some(r => r.nightId === 'phx'), ids(sat));
 ok('an empty day is empty', chooseRooms([], O).length === 0);
 ok('one room means the evening one', isEvening(chooseRooms(xmas, { want: 1, minGapMin: 30 })[0]));
 console.log('\n  Christmas would have been: ' + ids(x)); console.log(`\n${fail ? 'RED' : 'GREEN'}  ${fail} failed`); process.exit(fail ? 1 : 0);
