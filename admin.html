@@ -874,7 +874,44 @@ const NIGHTS = [
     away:'AME', home:'MIA',
     tags:['1H','2H'],
     names:['First half','Second half'],
-    worth:[30,50] }
+    worth:[30,50] },
+  /* ============ 28 OCT 2026 — TWO SLATE ROOMS WITH THEIR OWN BANK ======
+     Founder ask: tonight's Lakers-Clippers and World Series Game 5 rooms
+     get their own questions instead of the sport template. These are the
+     morning-built slate rooms (same ids build-slate.js gave them), given a
+     BANK entry so publish.js builds them from BANK, not TEMPLATES.
+
+     NO `espn` FIELD, ON PURPOSE. build-slate.js treats any NIGHTS entry
+     with an `espn` as a hand-hosted flagship and drops that game from the
+     slate manifest; the slate launcher (start-slate.sh) must keep hosting
+     both. The runner gets its event id from the manifest, as before.
+     Kept LAST so NIGHTS[0] (the Control Room fallback) does not move.
+     Publish needs --force: the template plan from this morning is there. */
+  { id:'slate-2026-10-28-lal-lac', label:'Lakers @ Clippers (Wed Oct 28, 7:30 PT) — own bank',
+    away:'LAL', home:'LAC', tipISO:'2026-10-29T02:30Z',
+    tags:['Q1','Q2','Q3','Q4','OT'],
+    names:['Quarter 1','Quarter 2','Quarter 3','Quarter 4','Overtime'],
+    worth:[10,20,30,40,40] },
+  { id:'slate-2026-10-28-mil-tb', label:'World Series G5 — Brewers @ Rays (Wed Oct 28, 5:00 PT) — own bank',
+    away:'MIL', home:'TB', tipISO:'2026-10-29T00:00Z',
+    tags:['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','OT'],
+    names:['1st inning','2nd inning','3rd inning','4th inning','5th inning',
+           '6th inning','7th inning','8th inning','9th inning','Extra innings'],
+    worth:[10,10,15,15,20,25,30,35,40,60],
+    periods:[1,2,3,4,5,6,7,8,9,10] },
+  /* 10 NOV — NBA rooms 2 and 3. Same shape as LAL-LAC above: own bank,
+     NO `espn` field (build-slate.js would drop them from the manifest),
+     ids exactly as this morning's manifest built them. */
+  { id:'slate-2026-11-10-bos-phi', label:'Celtics @ 76ers (Tue Nov 10, 5:00 PT) — own bank',
+    away:'BOS', home:'PHI', tipISO:'2026-11-11T01:00Z',
+    tags:['Q1','Q2','Q3','Q4','OT'],
+    names:['Quarter 1','Quarter 2','Quarter 3','Quarter 4','Overtime'],
+    worth:[10,20,30,40,40] },
+  { id:'slate-2026-11-10-okc-por', label:'Thunder @ Trail Blazers (Tue Nov 10, 8:00 PT) — own bank',
+    away:'OKC', home:'POR', tipISO:'2026-11-11T04:00Z',
+    tags:['Q1','Q2','Q3','Q4','OT'],
+    names:['Quarter 1','Quarter 2','Quarter 3','Quarter 4','Overtime'],
+    worth:[10,20,30,40,40] }
 ];
 
 // The questions the app already ships with, mirrored here so the Write tab
@@ -1832,6 +1869,245 @@ const BANK = {
       { t: 'Who won the second half on goals?', o: ['Inter Miami', 'Club América', 'Drawn'] },
       { t: 'How many yellow cards in the whole match?', o: ['0–1', '2–3', '4–5', '6+'] },
       { t: 'How many minutes of added time at the end of the match?', o: ['1–2', '3–4', '5–6', '7+'] }
+    ]
+  ],
+  /* ============ 28 OCT — LAKERS @ CLIPPERS, THE FIRST NBA ROOM ========
+     NOT the basketball template: shadow-run on 19 finished NBA games
+     (21-25 Oct 2026), five of its sixteen lines were dead on NBA volume
+     (foulsBand, turnoversBand, ftMadeBand, ftAttemptsBand all "Six or
+     more"/"Ten or more" nearly every quarter; q4ShotTypeCompare "Jump
+     shots" 19/19). Cutoffs live in the resolvers, so this bank uses only
+     resolvers that SPLIT on NBA games. No new resolver.
+     OPTION ORDER IS LOAD-BEARING: 'Clippers' must come before 'Lakers'.
+     The Clippers' feed location is "LA", and optForTeam matches substrings,
+     so a Clippers answer would match an option "Lakers" listed first. */
+  'slate-2026-10-28-lal-lac': [
+    [
+      { t: 'How did the first points of the game come?', o: ['A three','A layup or dunk','A jumper','A free throw'], r:'firstScoreKind',
+        t_es: '¿Cómo llegaron los primeros puntos del partido?', o_es: ['Un triple','Una bandeja o un mate','Un tiro en suspensión','Un tiro libre'] },
+      { t: 'Who committed the first foul of the game?', o: ['Clippers','Lakers'], r:'firstFoulTeam',
+        t_es: '¿Quién cometió la primera falta del partido?', o_es: ['Clippers','Lakers'] },
+      { t: 'Who hit the first three of the game?', o: ['Clippers','Lakers','Neither team'], r:'firstThreeTeam',
+        t_es: '¿Quién metió el primer triple del partido?', o_es: ['Clippers','Lakers','Ninguno'] },
+      { t: 'How many times did the lead change hands in the first?', o: ['None','Once','Twice','Three or more'], r:'leadChanges',
+        t_es: '¿Cuántas veces cambió el líder en el primer cuarto?', o_es: ['Ninguna','Una','Dos','Tres o más'] }
+    ],
+    [
+      { t: 'Who scored first in the second quarter?', o: ['Clippers','Lakers'], r:'firstScoreTeam',
+        t_es: '¿Quién anotó primero en el segundo cuarto?', o_es: ['Clippers','Lakers'] },
+      { t: 'Assisted baskets in the second, both teams — how many?', o: ['Eight or fewer','Nine to eleven','Twelve or thirteen','Fourteen or more'], r:'assistedBasketsBand',
+        t_es: 'Canastas asistidas en el segundo cuarto, entre los dos — ¿cuántas?', o_es: ['Ocho o menos','De nueve a once','Doce o trece','Catorce o más'] },
+      { t: 'Who made more free throws in the second?', o: ['Clippers','Lakers','Same number'], r:'ftMakeCompareQ3',
+        t_es: '¿Quién metió más tiros libres en el segundo cuarto?', o_es: ['Clippers','Lakers','Los mismos'] },
+      { t: 'Who turned it over first in the second?', o: ['Clippers','Lakers'], r:'firstTurnoverTeam',
+        t_es: '¿Quién perdió el balón primero en el segundo cuarto?', o_es: ['Clippers','Lakers'] }
+    ],
+    [
+      { t: 'Were the first points of the second half assisted?', o: ['Yes','No'], r:'firstBasketAssisted',
+        t_es: '¿Los primeros puntos de la segunda mitad fueron asistidos?', o_es: ['Sí','No'] },
+      { t: 'Did either team go on a 10-0 run in the third?', o: ['Yes','No'], r:'tenUnanswered',
+        t_es: '¿Algún equipo hizo una racha de 10-0 en el tercer cuarto?', o_es: ['Sí','No'] },
+      { t: 'Who hit the first three of the second half?', o: ['Clippers','Lakers','Neither team'], r:'firstThreeTeam',
+        t_es: '¿Quién metió el primer triple de la segunda mitad?', o_es: ['Clippers','Lakers','Ninguno'] },
+      { t: 'Who picked up the first foul of the second half?', o: ['Clippers','Lakers'], r:'firstFoulTeam',
+        t_es: '¿Quién cometió la primera falta de la segunda mitad?', o_es: ['Clippers','Lakers'] }
+    ],
+    [
+      { t: 'In the last two minutes, who turned it over more?', o: ['Clippers','Lakers','Same number'], r:'lastTwoMinTurnoverCompare',
+        t_es: 'En los dos últimos minutos, ¿quién perdió más balones?', o_es: ['Clippers','Lakers','Los mismos'] },
+      { t: 'Threes made in the fourth, both teams — how many?', o: ['One or none','Two or three','Four or five','Six or more'], r:'threesBand',
+        t_es: 'Triples anotados en el cuarto cuarto, entre los dos — ¿cuántos?', o_es: ['Uno o ninguno','Dos o tres','Cuatro o cinco','Seis o más'] },
+      { t: 'Was there a technical or flagrant foul at any point in the game?', o: ['Yes','No'], r:'anyTechOrFlagrant',
+        t_es: '¿Hubo una falta técnica o flagrante en algún momento del partido?', o_es: ['Sí','No'] },
+      { t: 'Did the team leading at halftime win?', o: ['Yes','No','It was tied at the half'], r:'halftimeLeaderWon',
+        t_es: '¿Ganó el equipo que iba ganando al descanso?', o_es: ['Sí','No','Iban empatados al descanso'] }
+    ],
+    [
+      { t: 'Who scored first in overtime?', o: ['Clippers','Lakers'], r:'firstScoreTeam',
+        t_es: '¿Quién anotó primero en la prórroga?', o_es: ['Clippers','Lakers'] },
+      { t: 'How did the first points of overtime come?', o: ['A three','A layup or dunk','A jumper','A free throw'], r:'firstScoreKind',
+        t_es: '¿Cómo llegaron los primeros puntos de la prórroga?', o_es: ['Un triple','Una bandeja o un mate','Un tiro en suspensión','Un tiro libre'] },
+      { t: 'Who committed the first foul of overtime?', o: ['Clippers','Lakers'], r:'firstFoulTeam',
+        t_es: '¿Quién cometió la primera falta de la prórroga?', o_es: ['Clippers','Lakers'] }
+    ]
+  ],
+  /* ============ 28 OCT — WORLD SERIES G5, BREWERS @ RAYS =============
+     One round per inning (founder's rule), two questions each, same worth
+     list as the baseball template so the night's ceiling does not move.
+     The template asked runs + fastest pitch on repeat; this rotates seven
+     single-inning resolvers and no resolver appears in two innings in a
+     row. 1-2-3 only twice: it lands "Yes" ~2 times in 3 in October.
+     NOT "runs in the 1st": in the 1st, runs-in-the-inning IS the score
+     strip. mlbOneTwoThreeInning is kept out of the 1st (opening PA has no
+     Start Batter row). OT is one template reused for every extra inning. */
+  'slate-2026-10-28-mil-tb': [
+    [
+      { t: 'The first hit of the game — what was it?', o: ['Single','Double','Triple or homer','No hit yet'], r:'mlbFirstHitKind',
+        t_es: 'El primer hit del partido — ¿qué fue?', o_es: ['Sencillo','Doble','Triple o jonrón','Sin hits todavía'] },
+      { t: 'Strikeouts in the 1st, both pitchers — how many?', o: ['None','One','Two','Three or more'], r:'mlbInningStrikeoutsBand',
+        t_es: 'Ponches en la 1ra, entre los dos lanzadores — ¿cuántos?', o_es: ['Ninguno','Uno','Dos','Tres o más'] }
+    ],
+    [
+      { t: 'Who scored first in the 2nd?', o: ['Rays','Brewers','Nobody scored'], r:'mlbExtraFirstScoringTeam',
+        t_es: '¿Quién anotó primero en la 2da?', o_es: ['Rays','Brewers','Nadie anotó'] },
+      { t: 'The hardest pitch of the 2nd — how fast?', o: ['93 or under','94 to 96','97 or 98','99 or more'], r:'mlbFastestPitchBand',
+        t_es: 'El lanzamiento más rápido de la 2da — ¿a cuánto?', o_es: ['93 o menos','De 94 a 96','97 o 98','99 o más'] }
+    ],
+    [
+      { t: 'In the 3rd, were there more strikeouts or more hits?', o: ['Strikeouts','Hits','Same number'], r:'mlbMoreKsOrHits',
+        t_es: 'En la 3ra, ¿hubo más ponches o más hits?', o_es: ['Ponches','Hits','Los mismos'] },
+      { t: 'Runs in the 3rd, both teams — how many?', o: ['None','One','Two','Three or more'], r:'mlbExtraRunsBand',
+        t_es: 'Carreras en la 3ra, entre los dos equipos — ¿cuántas?', o_es: ['Ninguna','Una','Dos','Tres o más'] }
+    ],
+    [
+      { t: 'How many batters struck out in the 4th?', o: ['None','One','Two','Three or more'], r:'mlbInningStrikeoutsBand',
+        t_es: '¿Cuántos bateadores se poncharon en la 4ta?', o_es: ['Ninguno','Uno','Dos','Tres o más'] },
+      { t: 'Who got on the board first in the 4th?', o: ['Rays','Brewers','Nobody scored'], r:'mlbExtraFirstScoringTeam',
+        t_es: '¿Quién anotó primero en la 4ta?', o_es: ['Rays','Brewers','Nadie anotó'] }
+    ],
+    [
+      { t: 'The hardest pitch of the 5th — how fast?', o: ['93 or under','94 to 96','97 or 98','99 or more'], r:'mlbFastestPitchBand',
+        t_es: 'El lanzamiento más rápido de la 5ta — ¿a cuánto?', o_es: ['93 o menos','De 94 a 96','97 o 98','99 o más'] },
+      { t: 'In the 5th, more strikeouts or more hits?', o: ['Strikeouts','Hits','Same number'], r:'mlbMoreKsOrHits',
+        t_es: 'En la 5ta, ¿más ponches o más hits?', o_es: ['Ponches','Hits','Los mismos'] }
+    ],
+    [
+      { t: 'Did either side go down 1-2-3 in the 6th?', o: ['Yes','No'], r:'mlbOneTwoThreeInning',
+        t_es: '¿Algún equipo se fue en orden (1-2-3) en la 6ta?', o_es: ['Sí','No'] },
+      { t: 'Runs in the 6th, both teams — how many?', o: ['None','One','Two','Three or more'], r:'mlbExtraRunsBand',
+        t_es: 'Carreras en la 6ta, entre los dos equipos — ¿cuántas?', o_es: ['Ninguna','Una','Dos','Tres o más'] }
+    ],
+    [
+      { t: 'Strikeouts in the 7th, both pitching staffs — how many?', o: ['None','One','Two','Three or more'], r:'mlbInningStrikeoutsBand',
+        t_es: 'Ponches en la 7ma, entre los dos cuerpos de pitcheo — ¿cuántos?', o_es: ['Ninguno','Uno','Dos','Tres o más'] },
+      { t: 'Who scored first in the 7th?', o: ['Rays','Brewers','Nobody scored'], r:'mlbExtraFirstScoringTeam',
+        t_es: '¿Quién anotó primero en la 7ma?', o_es: ['Rays','Brewers','Nadie anotó'] }
+    ],
+    [
+      { t: 'In the 8th, more strikeouts or more hits?', o: ['Strikeouts','Hits','Same number'], r:'mlbMoreKsOrHits',
+        t_es: 'En la 8va, ¿más ponches o más hits?', o_es: ['Ponches','Hits','Los mismos'] },
+      { t: 'The hardest pitch of the 8th — how fast?', o: ['93 or under','94 to 96','97 or 98','99 or more'], r:'mlbFastestPitchBand',
+        t_es: 'El lanzamiento más rápido de la 8va — ¿a cuánto?', o_es: ['93 o menos','De 94 a 96','97 o 98','99 o más'] }
+    ],
+    [
+      { t: 'Did either side go down 1-2-3 in the 9th?', o: ['Yes','No'], r:'mlbOneTwoThreeInning',
+        t_es: '¿Algún equipo se fue en orden (1-2-3) en la 9na?', o_es: ['Sí','No'] },
+      { t: 'Runs in the 9th, both teams — how many?', o: ['None','One','Two','Three or more'], r:'mlbExtraRunsBand',
+        t_es: 'Carreras en la 9na, entre los dos equipos — ¿cuántas?', o_es: ['Ninguna','Una','Dos','Tres o más'] }
+    ],
+    [
+      { t: 'Who scored first in this extra inning?', o: ['Rays','Brewers','Nobody scored'], r:'mlbExtraFirstScoringTeam',
+        t_es: '¿Quién anotó primero en esta entrada extra?', o_es: ['Rays','Brewers','Nadie anotó'] },
+      { t: 'This extra inning — more strikeouts or more hits?', o: ['Strikeouts','Hits','Same number'], r:'mlbMoreKsOrHits',
+        t_es: 'En esta entrada extra, ¿más ponches o más hits?', o_es: ['Ponches','Hits','Los mismos'] }
+    ]
+  ],
+  /* ============ 10 NOV — CELTICS @ 76ERS, THUNDER @ TRAIL BLAZERS ======
+     Cloned from slate-2026-10-28-lal-lac (proven on NBA games), teams
+     swapped, home team listed first as there. optForTeam matches
+     substrings both ways; checked every ESPN string of all four teams
+     (location, name, shortDisplayName, displayName, abbreviation) against
+     every option: no cross-match, and answers are identical in both
+     option orders on real finished games of each team. 'Blazers' matches
+     the feed's "Trail Blazers". */
+  'slate-2026-11-10-bos-phi': [
+    [
+      { t: 'How did the first points of the game come?', o: ['A three','A layup or dunk','A jumper','A free throw'], r:'firstScoreKind',
+        t_es: '¿Cómo llegaron los primeros puntos del partido?', o_es: ['Un triple','Una bandeja o un mate','Un tiro en suspensión','Un tiro libre'] },
+      { t: 'Who committed the first foul of the game?', o: ['76ers','Celtics'], r:'firstFoulTeam',
+        t_es: '¿Quién cometió la primera falta del partido?', o_es: ['76ers','Celtics'] },
+      { t: 'Who hit the first three of the game?', o: ['76ers','Celtics','Neither team'], r:'firstThreeTeam',
+        t_es: '¿Quién metió el primer triple del partido?', o_es: ['76ers','Celtics','Ninguno'] },
+      { t: 'How many times did the lead change hands in the first?', o: ['None','Once','Twice','Three or more'], r:'leadChanges',
+        t_es: '¿Cuántas veces cambió el líder en el primer cuarto?', o_es: ['Ninguna','Una','Dos','Tres o más'] }
+    ],
+    [
+      { t: 'Who scored first in the second quarter?', o: ['76ers','Celtics'], r:'firstScoreTeam',
+        t_es: '¿Quién anotó primero en el segundo cuarto?', o_es: ['76ers','Celtics'] },
+      { t: 'Assisted baskets in the second, both teams — how many?', o: ['Eight or fewer','Nine to eleven','Twelve or thirteen','Fourteen or more'], r:'assistedBasketsBand',
+        t_es: 'Canastas asistidas en el segundo cuarto, entre los dos — ¿cuántas?', o_es: ['Ocho o menos','De nueve a once','Doce o trece','Catorce o más'] },
+      { t: 'Who made more free throws in the second?', o: ['76ers','Celtics','Same number'], r:'ftMakeCompareQ3',
+        t_es: '¿Quién metió más tiros libres en el segundo cuarto?', o_es: ['76ers','Celtics','Los mismos'] },
+      { t: 'Who turned it over first in the second?', o: ['76ers','Celtics'], r:'firstTurnoverTeam',
+        t_es: '¿Quién perdió el balón primero en el segundo cuarto?', o_es: ['76ers','Celtics'] }
+    ],
+    [
+      { t: 'Were the first points of the second half assisted?', o: ['Yes','No'], r:'firstBasketAssisted',
+        t_es: '¿Los primeros puntos de la segunda mitad fueron asistidos?', o_es: ['Sí','No'] },
+      { t: 'Did either team go on a 10-0 run in the third?', o: ['Yes','No'], r:'tenUnanswered',
+        t_es: '¿Algún equipo hizo una racha de 10-0 en el tercer cuarto?', o_es: ['Sí','No'] },
+      { t: 'Who hit the first three of the second half?', o: ['76ers','Celtics','Neither team'], r:'firstThreeTeam',
+        t_es: '¿Quién metió el primer triple de la segunda mitad?', o_es: ['76ers','Celtics','Ninguno'] },
+      { t: 'Who picked up the first foul of the second half?', o: ['76ers','Celtics'], r:'firstFoulTeam',
+        t_es: '¿Quién cometió la primera falta de la segunda mitad?', o_es: ['76ers','Celtics'] }
+    ],
+    [
+      { t: 'In the last two minutes, who turned it over more?', o: ['76ers','Celtics','Same number'], r:'lastTwoMinTurnoverCompare',
+        t_es: 'En los dos últimos minutos, ¿quién perdió más balones?', o_es: ['76ers','Celtics','Los mismos'] },
+      { t: 'Threes made in the fourth, both teams — how many?', o: ['One or none','Two or three','Four or five','Six or more'], r:'threesBand',
+        t_es: 'Triples anotados en el cuarto cuarto, entre los dos — ¿cuántos?', o_es: ['Uno o ninguno','Dos o tres','Cuatro o cinco','Seis o más'] },
+      { t: 'Was there a technical or flagrant foul at any point in the game?', o: ['Yes','No'], r:'anyTechOrFlagrant',
+        t_es: '¿Hubo una falta técnica o flagrante en algún momento del partido?', o_es: ['Sí','No'] },
+      { t: 'Did the team leading at halftime win?', o: ['Yes','No','It was tied at the half'], r:'halftimeLeaderWon',
+        t_es: '¿Ganó el equipo que iba ganando al descanso?', o_es: ['Sí','No','Iban empatados al descanso'] }
+    ],
+    [
+      { t: 'Who scored first in overtime?', o: ['76ers','Celtics'], r:'firstScoreTeam',
+        t_es: '¿Quién anotó primero en la prórroga?', o_es: ['76ers','Celtics'] },
+      { t: 'How did the first points of overtime come?', o: ['A three','A layup or dunk','A jumper','A free throw'], r:'firstScoreKind',
+        t_es: '¿Cómo llegaron los primeros puntos de la prórroga?', o_es: ['Un triple','Una bandeja o un mate','Un tiro en suspensión','Un tiro libre'] },
+      { t: 'Who committed the first foul of overtime?', o: ['76ers','Celtics'], r:'firstFoulTeam',
+        t_es: '¿Quién cometió la primera falta de la prórroga?', o_es: ['76ers','Celtics'] }
+    ]
+  ],
+  'slate-2026-11-10-okc-por': [
+    [
+      { t: 'How did the first points of the game come?', o: ['A three','A layup or dunk','A jumper','A free throw'], r:'firstScoreKind',
+        t_es: '¿Cómo llegaron los primeros puntos del partido?', o_es: ['Un triple','Una bandeja o un mate','Un tiro en suspensión','Un tiro libre'] },
+      { t: 'Who committed the first foul of the game?', o: ['Blazers','Thunder'], r:'firstFoulTeam',
+        t_es: '¿Quién cometió la primera falta del partido?', o_es: ['Blazers','Thunder'] },
+      { t: 'Who hit the first three of the game?', o: ['Blazers','Thunder','Neither team'], r:'firstThreeTeam',
+        t_es: '¿Quién metió el primer triple del partido?', o_es: ['Blazers','Thunder','Ninguno'] },
+      { t: 'How many times did the lead change hands in the first?', o: ['None','Once','Twice','Three or more'], r:'leadChanges',
+        t_es: '¿Cuántas veces cambió el líder en el primer cuarto?', o_es: ['Ninguna','Una','Dos','Tres o más'] }
+    ],
+    [
+      { t: 'Who scored first in the second quarter?', o: ['Blazers','Thunder'], r:'firstScoreTeam',
+        t_es: '¿Quién anotó primero en el segundo cuarto?', o_es: ['Blazers','Thunder'] },
+      { t: 'Assisted baskets in the second, both teams — how many?', o: ['Eight or fewer','Nine to eleven','Twelve or thirteen','Fourteen or more'], r:'assistedBasketsBand',
+        t_es: 'Canastas asistidas en el segundo cuarto, entre los dos — ¿cuántas?', o_es: ['Ocho o menos','De nueve a once','Doce o trece','Catorce o más'] },
+      { t: 'Who made more free throws in the second?', o: ['Blazers','Thunder','Same number'], r:'ftMakeCompareQ3',
+        t_es: '¿Quién metió más tiros libres en el segundo cuarto?', o_es: ['Blazers','Thunder','Los mismos'] },
+      { t: 'Who turned it over first in the second?', o: ['Blazers','Thunder'], r:'firstTurnoverTeam',
+        t_es: '¿Quién perdió el balón primero en el segundo cuarto?', o_es: ['Blazers','Thunder'] }
+    ],
+    [
+      { t: 'Were the first points of the second half assisted?', o: ['Yes','No'], r:'firstBasketAssisted',
+        t_es: '¿Los primeros puntos de la segunda mitad fueron asistidos?', o_es: ['Sí','No'] },
+      { t: 'Did either team go on a 10-0 run in the third?', o: ['Yes','No'], r:'tenUnanswered',
+        t_es: '¿Algún equipo hizo una racha de 10-0 en el tercer cuarto?', o_es: ['Sí','No'] },
+      { t: 'Who hit the first three of the second half?', o: ['Blazers','Thunder','Neither team'], r:'firstThreeTeam',
+        t_es: '¿Quién metió el primer triple de la segunda mitad?', o_es: ['Blazers','Thunder','Ninguno'] },
+      { t: 'Who picked up the first foul of the second half?', o: ['Blazers','Thunder'], r:'firstFoulTeam',
+        t_es: '¿Quién cometió la primera falta de la segunda mitad?', o_es: ['Blazers','Thunder'] }
+    ],
+    [
+      { t: 'In the last two minutes, who turned it over more?', o: ['Blazers','Thunder','Same number'], r:'lastTwoMinTurnoverCompare',
+        t_es: 'En los dos últimos minutos, ¿quién perdió más balones?', o_es: ['Blazers','Thunder','Los mismos'] },
+      { t: 'Threes made in the fourth, both teams — how many?', o: ['One or none','Two or three','Four or five','Six or more'], r:'threesBand',
+        t_es: 'Triples anotados en el cuarto cuarto, entre los dos — ¿cuántos?', o_es: ['Uno o ninguno','Dos o tres','Cuatro o cinco','Seis o más'] },
+      { t: 'Was there a technical or flagrant foul at any point in the game?', o: ['Yes','No'], r:'anyTechOrFlagrant',
+        t_es: '¿Hubo una falta técnica o flagrante en algún momento del partido?', o_es: ['Sí','No'] },
+      { t: 'Did the team leading at halftime win?', o: ['Yes','No','It was tied at the half'], r:'halftimeLeaderWon',
+        t_es: '¿Ganó el equipo que iba ganando al descanso?', o_es: ['Sí','No','Iban empatados al descanso'] }
+    ],
+    [
+      { t: 'Who scored first in overtime?', o: ['Blazers','Thunder'], r:'firstScoreTeam',
+        t_es: '¿Quién anotó primero en la prórroga?', o_es: ['Blazers','Thunder'] },
+      { t: 'How did the first points of overtime come?', o: ['A three','A layup or dunk','A jumper','A free throw'], r:'firstScoreKind',
+        t_es: '¿Cómo llegaron los primeros puntos de la prórroga?', o_es: ['Un triple','Una bandeja o un mate','Un tiro en suspensión','Un tiro libre'] },
+      { t: 'Who committed the first foul of overtime?', o: ['Blazers','Thunder'], r:'firstFoulTeam',
+        t_es: '¿Quién cometió la primera falta de la prórroga?', o_es: ['Blazers','Thunder'] }
     ]
   ]
 };

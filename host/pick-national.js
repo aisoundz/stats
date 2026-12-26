@@ -68,7 +68,10 @@ const isNational = (name, league) => LG.isNational(name, league);
    order the day is considered in, so it stays explicit here — but every
    path and sport comes from host/leagues.js, which is why `epl` needed
    adding in exactly one place to become visible to this script. */
-const LEAGUES = ['nfl','cfb','wnba','nhl','mlb','mls','epl'].map(k => ({
+/* 10 Nov 2026: 'nba' added. The NBA was switched on in leagues.env on 28 Oct
+   but this list is typed separately, so for two weeks the picker never
+   saw an NBA game — one NBA room in a fortnight of NBC/ESPN games. */
+const LEAGUES = ['nfl','cfb','wnba','nba','nhl','mlb','mls','epl'].map(k => ({
   sport: LG.get(k).sport, key: k.toUpperCase(), league: k, path: LG.get(k).path,
 }));
 
