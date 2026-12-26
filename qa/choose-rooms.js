@@ -21,6 +21,11 @@ ok('Thursday football is never crowded out by baseball', tnf.some(r => r.nightId
 const sat = chooseRooms([ g('uva','football','2026-12-26T17:00Z',['ABC']), g('ill','football','2026-12-26T20:30Z',['ABC']),
   g('wsh','football','2026-12-27T01:00Z',['NFL Net']), g('phx','basketball','2026-12-27T01:00Z',['NBA TV']) ], O);
 ok('the evening room never costs a sport its only game', sat.some(r => r.nightId === 'phx'), ids(sat));
+const sun = chooseRooms([ g('che','soccer','2026-12-27T14:00Z',['USA Net']), g('nfo','soccer','2026-12-27T16:30Z',['USA Net']),
+  g('tb','football','2026-12-27T18:00Z',['CBS']), g('sf','football','2026-12-27T21:25Z',['CBS']), g('jax','football','2026-12-28T01:20Z',['NBC']),
+  g('mem','basketball','2026-12-28T02:00Z',['NBA TV']) ], O);
+ok('soccer gets one room on an NFL Sunday, football gets two', sun.filter(r => r.sport === 'soccer').length === 1 && sun.filter(r => r.sport === 'football').length === 2, ids(sun));
+ok('and not the 6am one', !sun.some(r => r.nightId === 'che'), ids(sun));
 ok('an empty day is empty', chooseRooms([], O).length === 0);
 ok('one room means the evening one', isEvening(chooseRooms(xmas, { want: 1, minGapMin: 30 })[0]));
 console.log('\n  Christmas would have been: ' + ids(x)); console.log(`\n${fail ? 'RED' : 'GREEN'}  ${fail} failed`); process.exit(fail ? 1 : 0);

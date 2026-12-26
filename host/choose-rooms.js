@@ -29,6 +29,10 @@ function minutePT(d) {
   return v('hour') * 60 + v('minute');
 }
 const EVENING_FROM = 17 * 60, EVENING_TO = 20 * 60 + 30, EVENING_BEST = 18 * 60;
+/* Before 8:00am PT is a last resort. English soccer kicks off at 4:30 and
+   7:00am here, and a morning league must not take rooms from games people
+   are awake for. */
+const isEarly = (g) => minutePT(g.tip) < 8 * 60;
 const isEvening = (g) => { const m = minutePT(g.tip); return m >= EVENING_FROM && m <= EVENING_TO; };
 
 /* The evening seat must not cost another sport its only room. 26 Dec 2026:
@@ -60,7 +64,11 @@ function fillDay(all, opt, eve) {
   const bySport = {};
   all.forEach(g => { (bySport[g.sport] = bySport[g.sport] || []).push(g); });
   const first = (k) => Math.min(...bySport[k].map(g => +g.tip));
-  const order = Object.keys(bySport).sort((a, b) => first(a) - first(b));
+  /* Turn order, and who gets the second room when every sport has one: the
+     sport with the most broadcast games people are up for. Two Premier League
+     matches took two of Sunday's four rooms on an NFL Sunday without this. */
+  const depth = (k) => bySport[k].filter(g => isBroadcast(g) && !isEarly(g)).length;
+  const order = Object.keys(bySport).sort((a, b) => depth(b) - depth(a) || first(a) - first(b));
 
   while (picked.length < want) {
     /* Fewest rooms so far goes next, so the evening seat counts as its
@@ -68,7 +76,8 @@ function fillDay(all, opt, eve) {
     let best = null;
     for (const sp of order.slice().sort((a, b) => (count[a] || 0) - (count[b] || 0) || order.indexOf(a) - order.indexOf(b))) {
       best = bySport[sp].filter(g => !taken.has(g.nightId) && near(g) >= gapMs).sort((a, b) =>
-        (Number(isBroadcast(b)) - Number(isBroadcast(a)))
+        (Number(isEarly(a)) - Number(isEarly(b)))
+        || (Number(isBroadcast(b)) - Number(isBroadcast(a)))
         || (near(a) === near(b) ? 0 : near(b) - near(a))
         || (a.tip - b.tip))[0];
       if (best) break;
