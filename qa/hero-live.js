@@ -141,6 +141,7 @@ function serve(dir) {
      check goes green over the bug it was written for. */
   const pre = await page.evaluate(async () => {
     TONIGHT = null;
+    SLATE.loaded = true;                       // "No game tonight" now requires a slate that was READ
     GAME.tipISO = new Date(Date.now() - 30 * 3600e3).toISOString();  // last night
     GAME.espnEvent = '';                       // no feed, so no live/final branch
     try { await paintHeroRibbon(); } catch (e) { return { err: String(e) }; }

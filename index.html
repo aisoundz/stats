@@ -2,13 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Referrer policy. Safe to set here: it only limits what this page leaks
-     to other sites in the Referer header, and cannot block a request.
-     A Content-Security-Policy is NOT set yet, deliberately. See
-     SECURITY-HEADERS.md for the drafted policy and why it needs one
-     game night of verification before it goes live. -->
-<meta name="referrer" content="strict-origin-when-cross-origin">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
@@ -2726,7 +2719,7 @@ window.STATS_FIREBASE = {
 
       try{ paintSlate(); }catch(_){}
       try{
-        loadSlate(db, fsMod)
+        slateFirstRead(loadSlate(db, fsMod))
           .catch(function(){ return false; })
           .then(function(){ try{ paintSlate(); }catch(_){}
                             return loadNightConfig(db, fsMod); })
@@ -5934,6 +5927,67 @@ async function chooseGame(db, F, nightId){
   try{ toast((g.away||'')+' at '+(g.home||'')); }catch(_){}
   return okNow;
 }
+
+
+var SLATE_RETRY = { fails:0, busy:false, t:null };
+var SLATE_WAITS = [4000, 8000, 15000, 30000, 60000];
+function slateRetryLater(){
+  try{
+    if(SLATE.loaded || SLATE_RETRY.t) return;
+    var ms = SLATE_WAITS[Math.min(SLATE_RETRY.fails, SLATE_WAITS.length-1)];
+    SLATE_RETRY.t = setTimeout(function(){ SLATE_RETRY.t = null; slateRetry(); }, ms);
+  }catch(_){}
+}
+
+
+function slateCapped(pr, ms){
+  return Promise.race([ Promise.resolve(pr).catch(function(){ return false; }),
+                        new Promise(function(r){ setTimeout(function(){ r(false); }, ms); }) ]);
+}
+function slateMissed(){
+  SLATE_RETRY.fails++;
+  try{ paintHeroRibbon(); }catch(_){}
+  slateRetryLater();
+}
+function slateFirstRead(pr){
+  SLATE_RETRY.busy = true;
+  slateCapped(pr, 12000).then(function(){
+    SLATE_RETRY.busy = false;
+    if(!SLATE.loaded) slateMissed();
+  });
+  return Promise.resolve(pr);
+}
+async function slateRetry(){
+  if(SLATE.loaded || SLATE_RETRY.busy || LOCK_FIXTURE) return false;
+  try{ if(document.hidden) return false; }catch(_){}   
+
+  var db = window.__SB_DB, F = window.__SB_FS;
+  if(!db || !F) return false;                          
+
+  if(SLATE_RETRY.t){ clearTimeout(SLATE_RETRY.t); SLATE_RETRY.t = null; }
+  SLATE_RETRY.busy = true;
+  try{ await slateCapped(loadSlate(db, F), 12000); }catch(_){}
+  SLATE_RETRY.busy = false;
+  if(!SLATE.loaded){ slateMissed(); return false; }
+  try{ trk('slate_recovered', { after: SLATE_RETRY.fails }); }catch(_){}
+  try{ paintSlate(); }catch(_){}
+  var inGame = false;
+  try{ inGame = GAME_SCREENS.indexOf(S.place||'') >= 0; }catch(_){}
+  if(!inGame){
+    try{ await slateCapped(loadNightConfig(db, F), 12000); }catch(_){}
+    try{ dropDeadDefaultNight(); }catch(_){}
+    try{ paintSlate(); }catch(_){}
+  }
+  try{ paintHeroRibbon(); }catch(_){}
+  return true;
+}
+try{
+  window.slateRetry = slateRetry; window.SLATE_RETRY = SLATE_RETRY;
+  window.addEventListener('online',   function(){ slateRetry(); });
+  window.addEventListener('pageshow', function(){ slateRetry(); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) slateRetry(); }, false);
+}catch(_){}
+
 try{ window.loadSlate = loadSlate; window.chooseGame = chooseGame;
      window.SLATE = SLATE; window.slatePick = slatePick; }catch(_){}
 
@@ -10908,6 +10962,11 @@ var I18N = {
     
 
     "No game tonight":"No hay partido esta noche",
+    "Loading games":"Cargando partidos",
+    "Getting tonight\u2019s games.":"Buscando los partidos de hoy.",
+    "Still loading":"Sigue cargando",
+    "Tonight\u2019s games have not loaded yet. Check your connection. We keep trying.":
+      "Los partidos de hoy aún no cargan. Revisa tu conexión. Seguimos intentando.",
     "The next game night lands here. Practice is open — no account needed.":
       "La próxima noche de juego aparece aquí. La práctica está abierta — sin cuenta.",
     "One tap. A seat and a score have to belong to somebody — that is the only reason this is here.":
@@ -17856,11 +17915,20 @@ async function paintHeroRibbon(){
 
     if(ev){ try{ await loadGameStats(); }catch(_){} }
 
-    var home = null, away = null;
+    
+
+    var home = null, away = null, hdet = '';
     try{
-      if(GS.ok && GS.teams && GS.teams.length >= 2){
+      if(gsIsAbout(heroGame()) && GS.teams && GS.teams.length >= 2){
         home = GS.teams.find(function(t){ return  t.home; }) || GS.teams[1];
         away = GS.teams.find(function(t){ return !t.home; }) || GS.teams[0];
+        hdet = String(GS.detail || '');
+      } else {
+        var htk = TICK.by[String(heroGame().espnEvent || '')] || null;
+        if(htk && htk.as != null && htk.hs != null){
+          home = { score: htk.hs }; away = { score: htk.as };
+          hdet = String(htk.detail || '');
+        }
       }
     }catch(_){}
 
@@ -17886,6 +17954,16 @@ async function paintHeroRibbon(){
 
     try{ if((st === 'live' || st === 'final') && !gsIsAbout(heroGame())
            && !heroFeedState(heroGame())) st = 'pre'; }catch(_){}
+    
+
+    if(st === 'rest' && !SLATE.loaded){
+      var missed = false; try{ missed = SLATE_RETRY.fails > 0; }catch(_){}
+      put(missed
+        ? ('<b class="mq-cbig">Still loading</b><span class="mq-rsub">Tonight\u2019s games have not loaded yet. Check your connection. We keep trying.</span>')
+        : ('<b class="mq-cbig">Loading games</b><span class="mq-rsub">Getting tonight\u2019s games.</span>'),
+        'rest');
+      return;
+    }
     if(st === 'rest'){
       
 
@@ -17904,7 +17982,7 @@ async function paintHeroRibbon(){
             + esc(String(heroGame().homeAbbr || '')) + '</b>', st);
         return;
       }
-      var det = ''; try{ det = String(GS.detail || ''); }catch(_){}
+      var det = hdet;
       put((st === 'live' ? '<i class="mq-dot"></i>' : '') + lab(st === 'live' ? 'Live' : 'Final')
           + '<b class="mq-cbig">' + esc(String(away.score)) + ' – ' + esc(String(home.score)) + '</b>'
           + (det ? ('<span class="mq-cdet">' + esc(det) + '</span>') : ''), st);
@@ -17939,7 +18017,12 @@ function heroTick(){
     var st = heroState();
     
 
-    if(st !== HERO_LAST){ HERO_LAST = st; paintHeroRibbon(); return; }
+    
+
+    var tkey = '';
+    try{ var ht = TICK.by[String(heroGame().espnEvent || '')];
+         if(ht && st !== 'pre') tkey = [ht.as, ht.hs, ht.detail].join('|'); }catch(_){}
+    if((st + tkey) !== HERO_LAST){ HERO_LAST = st + tkey; paintHeroRibbon(); return; }
     if(st !== 'pre') return;                  
 
     var el = document.getElementById('heroRibbon');
@@ -17960,7 +18043,7 @@ if(!document.getElementById('ribCss')){
 
 
 
-const STATS_BUILD='2026-09-24-today.298';
+const STATS_BUILD='2026-12-25-slate-retry.299';
 
 
 try{ window.STATS_BUILD = STATS_BUILD; }catch(e){}

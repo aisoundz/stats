@@ -3842,7 +3842,7 @@ window.STATS_FIREBASE = {
       /* The rail from cache, immediately, before anything is awaited. */
       try{ paintSlate(); }catch(_){}
       try{
-        loadSlate(db, fsMod)
+        slateFirstRead(loadSlate(db, fsMod))
           .catch(function(){ return false; })
           .then(function(){ try{ paintSlate(); }catch(_){}
                             return loadNightConfig(db, fsMod); })
@@ -9170,6 +9170,77 @@ async function chooseGame(db, F, nightId){
   try{ toast((g.away||'')+' at '+(g.home||'')); }catch(_){}
   return okNow;
 }
+/* ============ ONE MISSED READ USED TO LAST ALL NIGHT ==================
+   25 Dec 2026, 3:59pm, the founder's phone on two bars: "No game tonight",
+   with four rooms on the slate and Bills at Broncos live in the fourth.
+
+   loadSlate() ran exactly once per page load. Its two tries are a second
+   apart, so a phone that was offline for three seconds at boot lost the
+   slate until somebody refreshed by hand. The hero then described the
+   built-in August game, which is over, and said the night was empty.
+
+   So the read is retried until it lands: on a backoff, and at once when
+   the phone comes back online or the app comes back to the front.
+   It STOPS the moment the slate is loaded, so a healthy page costs no
+   extra reads. And it never re-seats anybody: if a player is already in a
+   game, the list is refreshed and the room is left alone. */
+var SLATE_RETRY = { fails:0, busy:false, t:null };
+var SLATE_WAITS = [4000, 8000, 15000, 30000, 60000];
+function slateRetryLater(){
+  try{
+    if(SLATE.loaded || SLATE_RETRY.t) return;
+    var ms = SLATE_WAITS[Math.min(SLATE_RETRY.fails, SLATE_WAITS.length-1)];
+    SLATE_RETRY.t = setTimeout(function(){ SLATE_RETRY.t = null; slateRetry(); }, ms);
+  }catch(_){}
+}
+/* A getDoc on a dead connection can hang rather than fail, and a hung read
+   would hold `busy` forever, so every wait here has a ceiling. */
+function slateCapped(pr, ms){
+  return Promise.race([ Promise.resolve(pr).catch(function(){ return false; }),
+                        new Promise(function(r){ setTimeout(function(){ r(false); }, ms); }) ]);
+}
+function slateMissed(){
+  SLATE_RETRY.fails++;
+  try{ paintHeroRibbon(); }catch(_){}
+  slateRetryLater();
+}
+function slateFirstRead(pr){
+  SLATE_RETRY.busy = true;
+  slateCapped(pr, 12000).then(function(){
+    SLATE_RETRY.busy = false;
+    if(!SLATE.loaded) slateMissed();
+  });
+  return Promise.resolve(pr);
+}
+async function slateRetry(){
+  if(SLATE.loaded || SLATE_RETRY.busy || LOCK_FIXTURE) return false;
+  try{ if(document.hidden) return false; }catch(_){}   /* visibilitychange picks it up */
+  var db = window.__SB_DB, F = window.__SB_FS;
+  if(!db || !F) return false;                          /* boot's own read will run on connect */
+  if(SLATE_RETRY.t){ clearTimeout(SLATE_RETRY.t); SLATE_RETRY.t = null; }
+  SLATE_RETRY.busy = true;
+  try{ await slateCapped(loadSlate(db, F), 12000); }catch(_){}
+  SLATE_RETRY.busy = false;
+  if(!SLATE.loaded){ slateMissed(); return false; }
+  try{ trk('slate_recovered', { after: SLATE_RETRY.fails }); }catch(_){}
+  try{ paintSlate(); }catch(_){}
+  var inGame = false;
+  try{ inGame = GAME_SCREENS.indexOf(S.place||'') >= 0; }catch(_){}
+  if(!inGame){
+    try{ await slateCapped(loadNightConfig(db, F), 12000); }catch(_){}
+    try{ dropDeadDefaultNight(); }catch(_){}
+    try{ paintSlate(); }catch(_){}
+  }
+  try{ paintHeroRibbon(); }catch(_){}
+  return true;
+}
+try{
+  window.slateRetry = slateRetry; window.SLATE_RETRY = SLATE_RETRY;
+  window.addEventListener('online',   function(){ slateRetry(); });
+  window.addEventListener('pageshow', function(){ slateRetry(); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) slateRetry(); }, false);
+}catch(_){}
+
 try{ window.loadSlate = loadSlate; window.chooseGame = chooseGame;
      window.SLATE = SLATE; window.slatePick = slatePick; }catch(_){}
 
@@ -16787,6 +16858,11 @@ var I18N = {
 
     /* --- the front door --- */
     "No game tonight":"No hay partido esta noche",
+    "Loading games":"Cargando partidos",
+    "Getting tonight\u2019s games.":"Buscando los partidos de hoy.",
+    "Still loading":"Sigue cargando",
+    "Tonight\u2019s games have not loaded yet. Check your connection. We keep trying.":
+      "Los partidos de hoy aún no cargan. Revisa tu conexión. Seguimos intentando.",
     "The next game night lands here. Practice is open — no account needed.":
       "La próxima noche de juego aparece aquí. La práctica está abierta — sin cuenta.",
     "One tap. A seat and a score have to belong to somebody — that is the only reason this is here.":
@@ -26433,11 +26509,22 @@ async function paintHeroRibbon(){
        adding a request per surface. */
     if(ev){ try{ await loadGameStats(); }catch(_){} }
 
-    var home = null, away = null;
+    /* THE SCORE HAS TO BE THIS GAME'S. 25 Dec 2026: the hero read
+       "Bills at Broncos, LIVE 93 - 91 Final". 93-91 was Spurs at Knicks,
+       the room GS was holding. The state came from the marquee's own feed
+       row and the number did not. Now both come from the same place. */
+    var home = null, away = null, hdet = '';
     try{
-      if(GS.ok && GS.teams && GS.teams.length >= 2){
+      if(gsIsAbout(heroGame()) && GS.teams && GS.teams.length >= 2){
         home = GS.teams.find(function(t){ return  t.home; }) || GS.teams[1];
         away = GS.teams.find(function(t){ return !t.home; }) || GS.teams[0];
+        hdet = String(GS.detail || '');
+      } else {
+        var htk = TICK.by[String(heroGame().espnEvent || '')] || null;
+        if(htk && htk.as != null && htk.hs != null){
+          home = { score: htk.hs }; away = { score: htk.as };
+          hdet = String(htk.detail || '');
+        }
       }
     }catch(_){}
 
@@ -26467,6 +26554,16 @@ async function paintHeroRibbon(){
        downgrading it is what made the finished-marquee fix inert. */
     try{ if((st === 'live' || st === 'final') && !gsIsAbout(heroGame())
            && !heroFeedState(heroGame())) st = 'pre'; }catch(_){}
+    /* "No game tonight" is a claim about the slate, so it needs the slate.
+       Until that has been read, say it is loading, or that it did not load. */
+    if(st === 'rest' && !SLATE.loaded){
+      var missed = false; try{ missed = SLATE_RETRY.fails > 0; }catch(_){}
+      put(missed
+        ? ('<b class="mq-cbig">Still loading</b><span class="mq-rsub">Tonight\u2019s games have not loaded yet. Check your connection. We keep trying.</span>')
+        : ('<b class="mq-cbig">Loading games</b><span class="mq-rsub">Getting tonight\u2019s games.</span>'),
+        'rest');
+      return;
+    }
     if(st === 'rest'){
       /* No feed has been asked about a next game and none has been
          configured, so this says what is true and stops. Naming a date we
@@ -26486,7 +26583,7 @@ async function paintHeroRibbon(){
             + esc(String(heroGame().homeAbbr || '')) + '</b>', st);
         return;
       }
-      var det = ''; try{ det = String(GS.detail || ''); }catch(_){}
+      var det = hdet;
       put((st === 'live' ? '<i class="mq-dot"></i>' : '') + lab(st === 'live' ? 'Live' : 'Final')
           + '<b class="mq-cbig">' + esc(String(away.score)) + ' – ' + esc(String(home.score)) + '</b>'
           + (det ? ('<span class="mq-cdet">' + esc(det) + '</span>') : ''), st);
@@ -26555,7 +26652,11 @@ function heroTick(){
        last painted state does the same job once, and it makes the clock
        carry itself across pre → live → final → rest with nothing else
        having to remember to call it. */
-    if(st !== HERO_LAST){ HERO_LAST = st; paintHeroRibbon(); return; }
+    /* ...and on a new score, now that a marquee score comes from TICK. */
+    var tkey = '';
+    try{ var ht = TICK.by[String(heroGame().espnEvent || '')];
+         if(ht && st !== 'pre') tkey = [ht.as, ht.hs, ht.detail].join('|'); }catch(_){}
+    if((st + tkey) !== HERO_LAST){ HERO_LAST = st + tkey; paintHeroRibbon(); return; }
     if(st !== 'pre') return;                  /* only the countdown moves per second */
     var el = document.getElementById('heroRibbon');
     var big = el && el.querySelector('.mq-cbig');
@@ -26581,7 +26682,7 @@ if(!document.getElementById('ribCss')){
    one-tap refresh if it is behind. It never reloads anything on its own:
    yanking the page out from under someone mid-quarter would be worse than
    the staleness. */
-const STATS_BUILD='2026-09-24-today.298';
+const STATS_BUILD='2026-12-25-slate-retry.299';
 /* VISIBLE VERSION. I kept telling the host to "confirm you're on .31" when
    there was no way to see it without opening devtools on a phone. A build
    you cannot read is a build you cannot verify, and "did the fix land?"
