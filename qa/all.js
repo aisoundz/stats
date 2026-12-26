@@ -212,6 +212,7 @@ const TIER={
   'launcher.js':      {tier:'static'},
   'voice.js':         {tier:'static'},
   'voice-lang.js':    {tier:'static'},
+  'choose-rooms.js': {tier:'static'},
   'feed-path.js':     {tier:'static'},   // static by default; --live asks ESPN
   /* STRUCTURAL, not behavioural. Every other suite in this gate asks "does
      it do the right thing"; this one asks "can this line ever run at all".

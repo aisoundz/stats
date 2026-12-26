@@ -55,7 +55,7 @@ git commit -q -m "Schedule: $(date +%F)" || { echo "commit failed for $FILE"; ex
 # so losing a push race is expected rather than exceptional.
 if ! git push -q origin main; then
   echo "push failed, retrying once after a pull --rebase"
-  git pull --rebase -q origin main && git push -q origin main \
+  git pull --rebase --autostash -q origin main && git push -q origin main \
     || { echo "PUSH FAILED for $FILE — the commit is local only and needs a human"; exit 1; }
 fi
 

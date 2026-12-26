@@ -171,7 +171,6 @@ const abbr = (c) => String((c.team && (c.team.abbreviation || c.team.shortDispla
      Greedy over tip time, which is what makes the result staggered by
      construction rather than by luck. */
   const picked = [];
-  const fits = (g) => picked.every(p => Math.abs(g.tip - p.tip) >= MINGAP*60000);
 
   /* ============ ROUND ROBIN, NOT FIRST COME ==========================
      Founder, 12 Sept, looking at the slate: "Why is it all MLB games.
@@ -193,27 +192,10 @@ const abbr = (c) => String((c.team && (c.team.abbreviation || c.team.shortDispla
      league streamer — which is the difference between Ohio State at Texas
      on ABC and a Tuesday afternoon on MLB.TV. Time is the last tiebreak,
      not the first, and the stagger is still enforced by fits(). */
-  const isBroadcast = (g) => g.nets.some(n =>
-    /^(NBC|FOX|CBS|ABC|ESPN|ESPN2|TNT|TBS|USA|USA Net|USA Network|Peacock|Paramount\+|Netflix|Prime Video|NBA TV|NFL Net|NFL Network)$/i.test(n));
-  const bySport = {};
-  all.forEach(g => { (bySport[g.sport] = bySport[g.sport] || []).push(g); });
-  Object.keys(bySport).forEach(k => bySport[k].sort((a,b) =>
-    (Number(isBroadcast(b)) - Number(isBroadcast(a))) || (a.tip - b.tip)));
-  /* Sports enter in the order their first game does, so a day still reads
-     chronologically rather than alphabetically. */
-  const order = Object.keys(bySport).sort((a,b) =>
-    Math.min(...bySport[a].map(g=>g.tip)) - Math.min(...bySport[b].map(g=>g.tip)));
-  const taken = new Set();
-  let added = true;
-  while (picked.length < WANT && added) {
-    added = false;
-    for (const sp of order) {
-      if (picked.length >= WANT) break;
-      const g = bySport[sp].find(x => !taken.has(x.nightId) && fits(x));
-      if (!g) continue;
-      taken.add(g.nightId); picked.push(g); added = true;
-    }
-  }
+  /* 25 Dec: the choosing moved to host/choose-rooms.js, which also saves a
+     room for the evening and spreads the rest across the day. */
+  require('./choose-rooms.js').chooseRooms(all, { want: WANT, minGapMin: MINGAP })
+    .forEach(g => picked.push(g));
   picked.sort((a,b) => a.tip - b.tip);
 
   /* The main event: the latest room that is on a broadcast network rather

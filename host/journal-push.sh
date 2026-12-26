@@ -38,7 +38,7 @@ git commit -m "Journal: $DATE" || { echo "commit failed for $FILE"; exit 1; }
 # branch (e.g. a QA or gate commit landing the same morning).
 if ! git push origin main; then
   echo "push failed, retrying once after a pull --rebase"
-  git pull --rebase origin main && git push origin main \
+  git pull --rebase --autostash origin main && git push origin main \
     || { echo "PUSH FAILED for $FILE — commit is local only, needs a human"; exit 1; }
 fi
 
