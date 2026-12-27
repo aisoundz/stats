@@ -1,109 +1,24 @@
 {
-  "generated": "2026-12-26T11:41:01.101Z",
-  "generatedPT": "Sat, Dec 26, 3:41 AM PT",
+  "generated": "2026-12-27T11:20:01.834Z",
+  "generatedPT": "Sun, Dec 27, 3:20 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
-    "from": "2026-12-26",
-    "to": "2027-01-08",
+    "from": "2026-12-27",
+    "to": "2027-01-09",
     "days": 14
   },
   "counts": {
     "days": 14,
-    "built": 14,
+    "built": 13,
     "off": 0,
-    "unbuilt": 0,
-    "games": 48,
-    "featured": 48,
+    "unbuilt": 1,
+    "games": 44,
+    "featured": 44,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
   "days": [
-    {
-      "date": "2026-12-26",
-      "weekday": "Sat",
-      "label": "Sat, Dec 26",
-      "status": "built",
-      "gameCount": 4,
-      "games": [
-        {
-          "nightId": "slate-2026-12-26-uva-nu",
-          "date": "2026-12-26",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874417",
-          "home": "Northwestern",
-          "away": "Virginia",
-          "matchup": "Virginia at Northwestern",
-          "tipISO": "2026-12-26T17:00:00.000Z",
-          "tipPT": "9:00 AM PT",
-          "tipPTLong": "Sat, Dec 26, 9:00 AM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "779"
-        },
-        {
-          "nightId": "slate-2026-12-26-jmu-pitt",
-          "date": "2026-12-26",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874418",
-          "home": "Pittsburgh",
-          "away": "James Madison",
-          "matchup": "James Madison at Pittsburgh",
-          "tipISO": "2026-12-26T19:00:00.000Z",
-          "tipPT": "11:00 AM PT",
-          "tipPTLong": "Sat, Dec 26, 11:00 AM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "780"
-        },
-        {
-          "nightId": "slate-2026-12-26-ill-unc",
-          "date": "2026-12-26",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874419",
-          "home": "North Carolina",
-          "away": "Illinois",
-          "matchup": "Illinois at North Carolina",
-          "tipISO": "2026-12-26T20:30:00.000Z",
-          "tipPT": "12:30 PM PT",
-          "tipPTLong": "Sat, Dec 26, 12:30 PM PT",
-          "featured": true,
-          "mainEvent": true,
-          "gameNight": "781"
-        },
-        {
-          "nightId": "slate-2026-12-26-phx-dal",
-          "date": "2026-12-26",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401910193",
-          "home": "Mavericks",
-          "away": "Suns",
-          "matchup": "Suns at Mavericks",
-          "tipISO": "2026-12-27T01:00:00.000Z",
-          "tipPT": "5:00 PM PT",
-          "tipPTLong": "Sat, Dec 26, 5:00 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "801"
-        }
-      ]
-    },
     {
       "date": "2026-12-27",
       "weekday": "Sun",
@@ -128,7 +43,7 @@
           "tipPTLong": "Sun, Dec 27, 10:00 AM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "785"
         },
         {
           "nightId": "slate-2026-12-27-ten-lv",
@@ -147,7 +62,7 @@
           "tipPTLong": "Sun, Dec 27, 1:05 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "788"
         },
         {
           "nightId": "slate-2026-12-27-jax-dal",
@@ -166,7 +81,7 @@
           "tipPTLong": "Sun, Dec 27, 5:20 PM PT",
           "featured": true,
           "mainEvent": true,
-          "gameNight": null
+          "gameNight": "795"
         },
         {
           "nightId": "slate-2026-12-27-mem-lal",
@@ -185,7 +100,7 @@
           "tipPTLong": "Sun, Dec 27, 6:00 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "802"
         }
       ]
     },
@@ -1056,6 +971,15 @@
           "gameNight": null
         }
       ]
+    },
+    {
+      "date": "2027-01-09",
+      "weekday": "Sat",
+      "label": "Sat, Jan 9",
+      "status": "unbuilt",
+      "gameCount": null,
+      "games": [],
+      "note": "Rooms for this night have not been chosen yet."
     }
   ]
 }
