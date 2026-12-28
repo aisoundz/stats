@@ -1,109 +1,24 @@
 {
-  "generated": "2026-12-27T11:41:01.151Z",
-  "generatedPT": "Sun, Dec 27, 3:41 AM PT",
+  "generated": "2026-12-28T11:20:01.290Z",
+  "generatedPT": "Mon, Dec 28, 3:20 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
-    "from": "2026-12-27",
-    "to": "2027-01-09",
+    "from": "2026-12-28",
+    "to": "2027-01-10",
     "days": 14
   },
   "counts": {
     "days": 14,
-    "built": 13,
+    "built": 12,
     "off": 0,
-    "unbuilt": 1,
-    "games": 44,
-    "featured": 44,
+    "unbuilt": 2,
+    "games": 40,
+    "featured": 40,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
   "days": [
-    {
-      "date": "2026-12-27",
-      "weekday": "Sun",
-      "label": "Sun, Dec 27",
-      "status": "built",
-      "gameCount": 4,
-      "games": [
-        {
-          "nightId": "slate-2026-12-27-tb-atl",
-          "date": "2026-12-27",
-          "league": "nfl",
-          "leagueLabel": "NFL",
-          "leagueProse": "the NFL",
-          "sport": "football",
-          "path": "football/nfl",
-          "espnEvent": "401873146",
-          "home": "Falcons",
-          "away": "Buccaneers",
-          "matchup": "Buccaneers at Falcons",
-          "tipISO": "2026-12-27T18:00:00.000Z",
-          "tipPT": "10:00 AM PT",
-          "tipPTLong": "Sun, Dec 27, 10:00 AM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "785"
-        },
-        {
-          "nightId": "slate-2026-12-27-ten-lv",
-          "date": "2026-12-27",
-          "league": "nfl",
-          "leagueLabel": "NFL",
-          "leagueProse": "the NFL",
-          "sport": "football",
-          "path": "football/nfl",
-          "espnEvent": "401873152",
-          "home": "Raiders",
-          "away": "Titans",
-          "matchup": "Titans at Raiders",
-          "tipISO": "2026-12-27T21:05:00.000Z",
-          "tipPT": "1:05 PM PT",
-          "tipPTLong": "Sun, Dec 27, 1:05 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "788"
-        },
-        {
-          "nightId": "slate-2026-12-27-jax-dal",
-          "date": "2026-12-27",
-          "league": "nfl",
-          "leagueLabel": "NFL",
-          "leagueProse": "the NFL",
-          "sport": "football",
-          "path": "football/nfl",
-          "espnEvent": "401873154",
-          "home": "Cowboys",
-          "away": "Jaguars",
-          "matchup": "Jaguars at Cowboys",
-          "tipISO": "2026-12-28T01:20:00.000Z",
-          "tipPT": "5:20 PM PT",
-          "tipPTLong": "Sun, Dec 27, 5:20 PM PT",
-          "featured": true,
-          "mainEvent": true,
-          "gameNight": "795"
-        },
-        {
-          "nightId": "slate-2026-12-27-mem-lal",
-          "date": "2026-12-27",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401910206",
-          "home": "Lakers",
-          "away": "Grizzlies",
-          "matchup": "Grizzlies at Lakers",
-          "tipISO": "2026-12-28T02:00:00.000Z",
-          "tipPT": "6:00 PM PT",
-          "tipPTLong": "Sun, Dec 27, 6:00 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "802"
-        }
-      ]
-    },
     {
       "date": "2026-12-28",
       "weekday": "Mon",
@@ -128,7 +43,7 @@
           "tipPTLong": "Mon, Dec 28, 11:00 AM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "788"
         },
         {
           "nightId": "slate-2026-12-28-duke-ariz",
@@ -147,7 +62,7 @@
           "tipPTLong": "Mon, Dec 28, 2:00 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "789"
         },
         {
           "nightId": "slate-2026-12-28-cle-bos",
@@ -166,7 +81,7 @@
           "tipPTLong": "Mon, Dec 28, 5:00 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "795"
         },
         {
           "nightId": "slate-2026-12-28-min-den",
@@ -185,7 +100,7 @@
           "tipPTLong": "Mon, Dec 28, 7:30 PM PT",
           "featured": true,
           "mainEvent": true,
-          "gameNight": null
+          "gameNight": "798"
         }
       ]
     },
@@ -976,6 +891,15 @@
       "date": "2027-01-09",
       "weekday": "Sat",
       "label": "Sat, Jan 9",
+      "status": "unbuilt",
+      "gameCount": null,
+      "games": [],
+      "note": "Rooms for this night have not been chosen yet."
+    },
+    {
+      "date": "2027-01-10",
+      "weekday": "Sun",
+      "label": "Sun, Jan 10",
       "status": "unbuilt",
       "gameCount": null,
       "games": [],
