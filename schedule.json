@@ -1,109 +1,24 @@
 {
-  "generated": "2026-12-28T11:41:34.557Z",
-  "generatedPT": "Mon, Dec 28, 3:41 AM PT",
+  "generated": "2026-12-29T11:20:01.435Z",
+  "generatedPT": "Tue, Dec 29, 3:20 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
-    "from": "2026-12-28",
-    "to": "2027-01-10",
+    "from": "2026-12-29",
+    "to": "2027-01-11",
     "days": 14
   },
   "counts": {
     "days": 14,
-    "built": 12,
+    "built": 11,
     "off": 0,
-    "unbuilt": 2,
-    "games": 40,
-    "featured": 40,
+    "unbuilt": 3,
+    "games": 36,
+    "featured": 36,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
   "days": [
-    {
-      "date": "2026-12-28",
-      "weekday": "Mon",
-      "label": "Mon, Dec 28",
-      "status": "built",
-      "gameCount": 4,
-      "games": [
-        {
-          "nightId": "slate-2026-12-28-army-vt",
-          "date": "2026-12-28",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874423",
-          "home": "Virginia Tech",
-          "away": "Army",
-          "matchup": "Army at Virginia Tech",
-          "tipISO": "2026-12-28T19:00:00.000Z",
-          "tipPT": "11:00 AM PT",
-          "tipPTLong": "Mon, Dec 28, 11:00 AM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "788"
-        },
-        {
-          "nightId": "slate-2026-12-28-duke-ariz",
-          "date": "2026-12-28",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401915453",
-          "home": "Arizona",
-          "away": "Duke",
-          "matchup": "Duke at Arizona",
-          "tipISO": "2026-12-28T22:00:00.000Z",
-          "tipPT": "2:00 PM PT",
-          "tipPTLong": "Mon, Dec 28, 2:00 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "789"
-        },
-        {
-          "nightId": "slate-2026-12-28-cle-bos",
-          "date": "2026-12-28",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401910208",
-          "home": "Celtics",
-          "away": "Cavaliers",
-          "matchup": "Cavaliers at Celtics",
-          "tipISO": "2026-12-29T01:00:00.000Z",
-          "tipPT": "5:00 PM PT",
-          "tipPTLong": "Mon, Dec 28, 5:00 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "795"
-        },
-        {
-          "nightId": "slate-2026-12-28-min-den",
-          "date": "2026-12-28",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401910210",
-          "home": "Nuggets",
-          "away": "Timberwolves",
-          "matchup": "Timberwolves at Nuggets",
-          "tipISO": "2026-12-29T03:30:00.000Z",
-          "tipPT": "7:30 PM PT",
-          "tipPTLong": "Mon, Dec 28, 7:30 PM PT",
-          "featured": true,
-          "mainEvent": true,
-          "gameNight": "798"
-        }
-      ]
-    },
     {
       "date": "2026-12-29",
       "weekday": "Tue",
@@ -128,7 +43,7 @@
           "tipPTLong": "Tue, Dec 29, 11:00 AM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "791"
         },
         {
           "nightId": "slate-2026-12-29-okst-clem",
@@ -147,7 +62,7 @@
           "tipPTLong": "Tue, Dec 29, 2:30 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "792"
         },
         {
           "nightId": "slate-2026-12-29-mia-dal",
@@ -166,7 +81,7 @@
           "tipPTLong": "Tue, Dec 29, 5:00 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "803"
         },
         {
           "nightId": "slate-2026-12-29-hou-lal",
@@ -185,7 +100,7 @@
           "tipPTLong": "Tue, Dec 29, 7:30 PM PT",
           "featured": true,
           "mainEvent": true,
-          "gameNight": null
+          "gameNight": "809"
         }
       ]
     },
@@ -900,6 +815,15 @@
       "date": "2027-01-10",
       "weekday": "Sun",
       "label": "Sun, Jan 10",
+      "status": "unbuilt",
+      "gameCount": null,
+      "games": [],
+      "note": "Rooms for this night have not been chosen yet."
+    },
+    {
+      "date": "2027-01-11",
+      "weekday": "Mon",
+      "label": "Mon, Jan 11",
       "status": "unbuilt",
       "gameCount": null,
       "games": [],
