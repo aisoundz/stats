@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T11:20:01.435Z",
-  "generatedPT": "Tue, Dec 29, 3:20 AM PT",
+  "generated": "2026-12-29T11:40:59.072Z",
+  "generatedPT": "Tue, Dec 29, 3:40 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
@@ -10,11 +10,11 @@
   },
   "counts": {
     "days": 14,
-    "built": 11,
+    "built": 12,
     "off": 0,
-    "unbuilt": 3,
-    "games": 36,
-    "featured": 36,
+    "unbuilt": 2,
+    "games": 37,
+    "featured": 37,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
@@ -824,10 +824,29 @@
       "date": "2027-01-11",
       "weekday": "Mon",
       "label": "Mon, Jan 11",
-      "status": "unbuilt",
-      "gameCount": null,
-      "games": [],
-      "note": "Rooms for this night have not been chosen yet."
+      "status": "built",
+      "gameCount": 1,
+      "games": [
+        {
+          "nightId": "slate-2027-01-11-sdst-mtst",
+          "date": "2027-01-11",
+          "league": "cfb",
+          "leagueLabel": "college football",
+          "leagueProse": "college football",
+          "sport": "football",
+          "path": "football/college-football",
+          "espnEvent": "401934117",
+          "home": "Montana State",
+          "away": "South Dakota State",
+          "matchup": "South Dakota State at Montana State",
+          "tipISO": "2027-01-12T00:30:00.000Z",
+          "tipPT": "4:30 PM PT",
+          "tipPTLong": "Mon, Jan 11, 4:30 PM PT",
+          "featured": true,
+          "mainEvent": true,
+          "gameNight": null
+        }
+      ]
     }
   ]
 }
