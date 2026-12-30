@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30T11:20:01.745Z",
-  "generatedPT": "Wed, Dec 30, 3:20 AM PT",
+  "generated": "2026-12-30T11:41:19.663Z",
+  "generatedPT": "Wed, Dec 30, 3:41 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
@@ -10,11 +10,11 @@
   },
   "counts": {
     "days": 14,
-    "built": 11,
+    "built": 12,
     "off": 0,
-    "unbuilt": 3,
-    "games": 34,
-    "featured": 34,
+    "unbuilt": 2,
+    "games": 36,
+    "featured": 36,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
@@ -786,10 +786,48 @@
       "date": "2027-01-12",
       "weekday": "Tue",
       "label": "Tue, Jan 12",
-      "status": "unbuilt",
-      "gameCount": null,
-      "games": [],
-      "note": "Rooms for this night have not been chosen yet."
+      "status": "built",
+      "gameCount": 2,
+      "games": [
+        {
+          "nightId": "slate-2027-01-12-wsh-phi",
+          "date": "2027-01-12",
+          "league": "nba",
+          "leagueLabel": "NBA",
+          "leagueProse": "the NBA",
+          "sport": "basketball",
+          "path": "basketball/nba",
+          "espnEvent": "401910321",
+          "home": "76ers",
+          "away": "Wizards",
+          "matchup": "Wizards at 76ers",
+          "tipISO": "2027-01-13T01:00:00.000Z",
+          "tipPT": "5:00 PM PT",
+          "tipPTLong": "Tue, Jan 12, 5:00 PM PT",
+          "featured": true,
+          "mainEvent": false,
+          "gameNight": null
+        },
+        {
+          "nightId": "slate-2027-01-12-orl-por",
+          "date": "2027-01-12",
+          "league": "nba",
+          "leagueLabel": "NBA",
+          "leagueProse": "the NBA",
+          "sport": "basketball",
+          "path": "basketball/nba",
+          "espnEvent": "401910325",
+          "home": "Trail Blazers",
+          "away": "Magic",
+          "matchup": "Magic at Trail Blazers",
+          "tipISO": "2027-01-13T04:00:00.000Z",
+          "tipPT": "8:00 PM PT",
+          "tipPTLong": "Tue, Jan 12, 8:00 PM PT",
+          "featured": true,
+          "mainEvent": true,
+          "gameNight": null
+        }
+      ]
     }
   ]
 }
