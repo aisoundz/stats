@@ -1,109 +1,24 @@
 {
-  "generated": "2026-12-30T11:41:19.663Z",
-  "generatedPT": "Wed, Dec 30, 3:41 AM PT",
+  "generated": "2026-12-31T11:20:01.680Z",
+  "generatedPT": "Thu, Dec 31, 3:20 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
-    "from": "2026-12-30",
-    "to": "2027-01-12",
+    "from": "2026-12-31",
+    "to": "2027-01-13",
     "days": 14
   },
   "counts": {
     "days": 14,
-    "built": 12,
+    "built": 11,
     "off": 0,
-    "unbuilt": 2,
-    "games": 36,
-    "featured": 36,
+    "unbuilt": 3,
+    "games": 32,
+    "featured": 32,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
   "days": [
-    {
-      "date": "2026-12-30",
-      "weekday": "Wed",
-      "label": "Wed, Dec 30",
-      "status": "built",
-      "gameCount": 4,
-      "games": [
-        {
-          "nightId": "slate-2026-12-30-lou-aub",
-          "date": "2026-12-30",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874427",
-          "home": "Auburn",
-          "away": "Louisville",
-          "matchup": "Louisville at Auburn",
-          "tipISO": "2026-12-30T16:30:00.000Z",
-          "tipPT": "8:30 AM PT",
-          "tipPTLong": "Wed, Dec 30, 8:30 AM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "795"
-        },
-        {
-          "nightId": "slate-2026-12-30-psu-uk",
-          "date": "2026-12-30",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874428",
-          "home": "Kentucky",
-          "away": "Penn State",
-          "matchup": "Penn State at Kentucky",
-          "tipISO": "2026-12-30T20:00:00.000Z",
-          "tipPT": "12:00 PM PT",
-          "tipPTLong": "Wed, Dec 30, 12:00 PM PT",
-          "featured": true,
-          "mainEvent": true,
-          "gameNight": "796"
-        },
-        {
-          "nightId": "slate-2026-12-30-wsh-tor",
-          "date": "2026-12-30",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401910221",
-          "home": "Raptors",
-          "away": "Wizards",
-          "matchup": "Wizards at Raptors",
-          "tipISO": "2026-12-31T00:30:00.000Z",
-          "tipPT": "4:30 PM PT",
-          "tipPTLong": "Wed, Dec 30, 4:30 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "808"
-        },
-        {
-          "nightId": "slate-2026-12-30-hou-gs",
-          "date": "2026-12-30",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401910225",
-          "home": "Warriors",
-          "away": "Rockets",
-          "matchup": "Rockets at Warriors",
-          "tipISO": "2026-12-31T03:00:00.000Z",
-          "tipPT": "7:00 PM PT",
-          "tipPTLong": "Wed, Dec 30, 7:00 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "811"
-        }
-      ]
-    },
     {
       "date": "2026-12-31",
       "weekday": "Thu",
@@ -128,7 +43,7 @@
           "tipPTLong": "Thu, Dec 31, 9:00 AM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "799"
         },
         {
           "nightId": "slate-2026-12-31-usc-miss",
@@ -147,7 +62,7 @@
           "tipPTLong": "Thu, Dec 31, 12:45 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "805"
         },
         {
           "nightId": "slate-2026-12-31-col-uta",
@@ -166,7 +81,7 @@
           "tipPTLong": "Thu, Dec 31, 3:00 PM PT",
           "featured": true,
           "mainEvent": true,
-          "gameNight": null
+          "gameNight": "801"
         },
         {
           "nightId": "slate-2026-12-31-ny-phx",
@@ -185,7 +100,7 @@
           "tipPTLong": "Thu, Dec 31, 6:00 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "812"
         }
       ]
     },
@@ -828,6 +743,15 @@
           "gameNight": null
         }
       ]
+    },
+    {
+      "date": "2027-01-13",
+      "weekday": "Wed",
+      "label": "Wed, Jan 13",
+      "status": "unbuilt",
+      "gameCount": null,
+      "games": [],
+      "note": "Rooms for this night have not been chosen yet."
     }
   ]
 }
