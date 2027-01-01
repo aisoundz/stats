@@ -1,109 +1,24 @@
 {
-  "generated": "2026-12-31T11:41:12.860Z",
-  "generatedPT": "Thu, Dec 31, 3:41 AM PT",
+  "generated": "2027-01-01T11:20:01.799Z",
+  "generatedPT": "Fri, Jan 1, 3:20 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
-    "from": "2026-12-31",
-    "to": "2027-01-13",
+    "from": "2027-01-01",
+    "to": "2027-01-14",
     "days": 14
   },
   "counts": {
     "days": 14,
-    "built": 12,
+    "built": 11,
     "off": 0,
-    "unbuilt": 2,
-    "games": 35,
-    "featured": 35,
+    "unbuilt": 3,
+    "games": 31,
+    "featured": 31,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
   "days": [
-    {
-      "date": "2026-12-31",
-      "weekday": "Thu",
-      "label": "Thu, Dec 31",
-      "status": "built",
-      "gameCount": 4,
-      "games": [
-        {
-          "nightId": "slate-2026-12-31-fla-neb",
-          "date": "2026-12-31",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874429",
-          "home": "Nebraska",
-          "away": "Florida",
-          "matchup": "Florida at Nebraska",
-          "tipISO": "2026-12-31T17:00:00.000Z",
-          "tipPT": "9:00 AM PT",
-          "tipPTLong": "Thu, Dec 31, 9:00 AM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "799"
-        },
-        {
-          "nightId": "slate-2026-12-31-usc-miss",
-          "date": "2026-12-31",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874430",
-          "home": "Ole Miss",
-          "away": "USC",
-          "matchup": "USC at Ole Miss",
-          "tipISO": "2026-12-31T20:45:00.000Z",
-          "tipPT": "12:45 PM PT",
-          "tipPTLong": "Thu, Dec 31, 12:45 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "805"
-        },
-        {
-          "nightId": "slate-2026-12-31-col-uta",
-          "date": "2026-12-31",
-          "league": "nhl",
-          "leagueLabel": "NHL",
-          "leagueProse": "the NHL",
-          "sport": "hockey",
-          "path": "hockey/nhl",
-          "espnEvent": "401891812",
-          "home": "Mammoth",
-          "away": "Avalanche",
-          "matchup": "Avalanche at Mammoth",
-          "tipISO": "2026-12-31T23:00:00.000Z",
-          "tipPT": "3:00 PM PT",
-          "tipPTLong": "Thu, Dec 31, 3:00 PM PT",
-          "featured": true,
-          "mainEvent": true,
-          "gameNight": "801"
-        },
-        {
-          "nightId": "slate-2026-12-31-ny-phx",
-          "date": "2026-12-31",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401910234",
-          "home": "Suns",
-          "away": "Knicks",
-          "matchup": "Knicks at Suns",
-          "tipISO": "2027-01-01T02:00:00.000Z",
-          "tipPT": "6:00 PM PT",
-          "tipPTLong": "Thu, Dec 31, 6:00 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "812"
-        }
-      ]
-    },
     {
       "date": "2027-01-01",
       "weekday": "Fri",
@@ -128,7 +43,7 @@
           "tipPTLong": "Fri, Jan 1, 9:00 AM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "803"
         },
         {
           "nightId": "slate-2027-01-01-sa-wsh",
@@ -147,7 +62,7 @@
           "tipPTLong": "Fri, Jan 1, 2:00 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "810"
         },
         {
           "nightId": "slate-2027-01-01-orl-det",
@@ -166,7 +81,7 @@
           "tipPTLong": "Fri, Jan 1, 4:30 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": null
+          "gameNight": "812"
         },
         {
           "nightId": "slate-2027-01-01-tex-wake",
@@ -185,7 +100,7 @@
           "tipPTLong": "Fri, Jan 1, 5:00 PM PT",
           "featured": true,
           "mainEvent": true,
-          "gameNight": null
+          "gameNight": "811"
         }
       ]
     },
@@ -809,6 +724,15 @@
           "gameNight": null
         }
       ]
+    },
+    {
+      "date": "2027-01-14",
+      "weekday": "Thu",
+      "label": "Thu, Jan 14",
+      "status": "unbuilt",
+      "gameCount": null,
+      "games": [],
+      "note": "Rooms for this night have not been chosen yet."
     }
   ]
 }
