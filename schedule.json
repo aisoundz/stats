@@ -1,109 +1,24 @@
 {
-  "generated": "2027-01-01T11:41:39.164Z",
-  "generatedPT": "Fri, Jan 1, 3:41 AM PT",
+  "generated": "2027-01-02T11:20:02.039Z",
+  "generatedPT": "Sat, Jan 2, 3:20 AM PT",
   "timezone": "America/Los_Angeles",
   "source": "host/build-schedule.js",
   "window": {
-    "from": "2027-01-01",
-    "to": "2027-01-14",
+    "from": "2027-01-02",
+    "to": "2027-01-15",
     "days": 14
   },
   "counts": {
     "days": 14,
-    "built": 12,
+    "built": 11,
     "off": 0,
-    "unbuilt": 2,
-    "games": 35,
-    "featured": 35,
+    "unbuilt": 3,
+    "games": 31,
+    "featured": 31,
     "unresolvedPicks": 0
   },
   "_diagnostics": [],
   "days": [
-    {
-      "date": "2027-01-01",
-      "weekday": "Fri",
-      "label": "Fri, Jan 1",
-      "status": "built",
-      "gameCount": 4,
-      "games": [
-        {
-          "nightId": "slate-2027-01-01-iowa-nd",
-          "date": "2027-01-01",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874320",
-          "home": "Notre Dame",
-          "away": "Iowa",
-          "matchup": "Iowa at Notre Dame",
-          "tipISO": "2027-01-01T17:00:00.000Z",
-          "tipPT": "9:00 AM PT",
-          "tipPTLong": "Fri, Jan 1, 9:00 AM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "803"
-        },
-        {
-          "nightId": "slate-2027-01-01-sa-wsh",
-          "date": "2027-01-01",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401910235",
-          "home": "Wizards",
-          "away": "Spurs",
-          "matchup": "Spurs at Wizards",
-          "tipISO": "2027-01-01T22:00:00.000Z",
-          "tipPT": "2:00 PM PT",
-          "tipPTLong": "Fri, Jan 1, 2:00 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "810"
-        },
-        {
-          "nightId": "slate-2027-01-01-orl-det",
-          "date": "2027-01-01",
-          "league": "nba",
-          "leagueLabel": "NBA",
-          "leagueProse": "the NBA",
-          "sport": "basketball",
-          "path": "basketball/nba",
-          "espnEvent": "401910236",
-          "home": "Pistons",
-          "away": "Magic",
-          "matchup": "Magic at Pistons",
-          "tipISO": "2027-01-02T00:30:00.000Z",
-          "tipPT": "4:30 PM PT",
-          "tipPTLong": "Fri, Jan 1, 4:30 PM PT",
-          "featured": true,
-          "mainEvent": false,
-          "gameNight": "812"
-        },
-        {
-          "nightId": "slate-2027-01-01-tex-wake",
-          "date": "2027-01-01",
-          "league": "cfb",
-          "leagueLabel": "college football",
-          "leagueProse": "college football",
-          "sport": "football",
-          "path": "football/college-football",
-          "espnEvent": "401874321",
-          "home": "Wake Forest",
-          "away": "Texas",
-          "matchup": "Texas at Wake Forest",
-          "tipISO": "2027-01-02T01:00:00.000Z",
-          "tipPT": "5:00 PM PT",
-          "tipPTLong": "Fri, Jan 1, 5:00 PM PT",
-          "featured": true,
-          "mainEvent": true,
-          "gameNight": "811"
-        }
-      ]
-    },
     {
       "date": "2027-01-02",
       "weekday": "Sat",
@@ -128,7 +43,7 @@
           "tipPTLong": "Sat, Jan 2, 9:00 AM PT",
           "featured": true,
           "mainEvent": true,
-          "gameNight": "941"
+          "gameNight": "807"
         },
         {
           "nightId": "slate-2027-01-02-ny-den",
@@ -147,7 +62,7 @@
           "tipPTLong": "Sat, Jan 2, 2:00 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": "953"
+          "gameNight": "808"
         },
         {
           "nightId": "slate-2027-01-02-kc-lac",
@@ -166,7 +81,7 @@
           "tipPTLong": "Sat, Jan 2, 5:00 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": "963"
+          "gameNight": "809"
         },
         {
           "nightId": "slate-2027-01-02-bos-por",
@@ -185,7 +100,7 @@
           "tipPTLong": "Sat, Jan 2, 7:00 PM PT",
           "featured": true,
           "mainEvent": false,
-          "gameNight": "967"
+          "gameNight": "810"
         }
       ]
     },
@@ -809,6 +724,15 @@
           "gameNight": null
         }
       ]
+    },
+    {
+      "date": "2027-01-15",
+      "weekday": "Fri",
+      "label": "Fri, Jan 15",
+      "status": "unbuilt",
+      "gameCount": null,
+      "games": [],
+      "note": "Rooms for this night have not been chosen yet."
     }
   ]
 }
